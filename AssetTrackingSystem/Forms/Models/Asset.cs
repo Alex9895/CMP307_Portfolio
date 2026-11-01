@@ -6,7 +6,20 @@ using System.Threading.Tasks;
 
 namespace AssetTrackingSystem.Forms.Models
 {
-    internal class Asset
+    public class Asset
     {
+        public int id { get; set; }
+        public string systemName { get; set; }
+        public string model { get; set; }
+        public string manufacturer { get; set; }
+        public string type { get; set; }
+        public string ipAddress { get; set; }
+        public string purchaseDate { get; set; }
+        public string textNotes { get; set; }
+        public Employee employeeInfo { get; set; }
+        public Asset()
+        {
+
+        }
     }
 }
