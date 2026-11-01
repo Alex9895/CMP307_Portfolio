@@ -6,5 +6,10 @@ namespace AssetTrackingSystem
         {
             InitializeComponent();
         }
+
+        private void btnAddAsset_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
