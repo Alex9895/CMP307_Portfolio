@@ -32,20 +32,24 @@
             btnDeleteAsset = new Button();
             gridAsseList = new DataGridView();
             panel1 = new Panel();
-            label1 = new Label();
+            lblLogo = new Label();
+            panel2 = new Panel();
+            btnClose = new Button();
             ((System.ComponentModel.ISupportInitialize)gridAsseList).BeginInit();
             panel1.SuspendLayout();
+            panel2.SuspendLayout();
             SuspendLayout();
             // 
             // btnAddAsset
             // 
             btnAddAsset.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnAddAsset.BackColor = SystemColors.InactiveCaption;
+            btnAddAsset.Cursor = Cursors.Hand;
             btnAddAsset.FlatAppearance.BorderColor = Color.FromArgb(255, 128, 0);
             btnAddAsset.FlatAppearance.BorderSize = 2;
             btnAddAsset.FlatStyle = FlatStyle.Flat;
             btnAddAsset.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAddAsset.Location = new Point(17, 18);
+            btnAddAsset.Location = new Point(3, 4);
             btnAddAsset.Name = "btnAddAsset";
             btnAddAsset.Size = new Size(98, 44);
             btnAddAsset.TabIndex = 1;
@@ -57,13 +61,14 @@
             // 
             btnDeleteAsset.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnDeleteAsset.BackColor = Color.MistyRose;
+            btnDeleteAsset.Cursor = Cursors.Hand;
             btnDeleteAsset.FlatAppearance.BorderColor = Color.FromArgb(255, 128, 0);
             btnDeleteAsset.FlatAppearance.BorderSize = 2;
             btnDeleteAsset.FlatStyle = FlatStyle.Flat;
             btnDeleteAsset.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDeleteAsset.Location = new Point(137, 18);
+            btnDeleteAsset.Location = new Point(3, 54);
             btnDeleteAsset.Name = "btnDeleteAsset";
-            btnDeleteAsset.Size = new Size(94, 44);
+            btnDeleteAsset.Size = new Size(98, 44);
             btnDeleteAsset.TabIndex = 2;
             btnDeleteAsset.Text = "Delete";
             btnDeleteAsset.UseVisualStyleBackColor = false;
@@ -74,13 +79,13 @@
             gridAsseList.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             gridAsseList.BackgroundColor = SystemColors.ButtonHighlight;
             gridAsseList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            gridAsseList.Location = new Point(5, 90);
+            gridAsseList.Location = new Point(118, 90);
             gridAsseList.MultiSelect = false;
             gridAsseList.Name = "gridAsseList";
             gridAsseList.RowHeadersVisible = false;
             gridAsseList.RowHeadersWidth = 51;
             gridAsseList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            gridAsseList.Size = new Size(1245, 357);
+            gridAsseList.Size = new Size(914, 357);
             gridAsseList.TabIndex = 3;
             // 
             // panel1
@@ -89,34 +94,57 @@
             panel1.AutoSize = true;
             panel1.BackColor = Color.DimGray;
             panel1.BorderStyle = BorderStyle.Fixed3D;
-            panel1.Controls.Add(label1);
-            panel1.Controls.Add(btnAddAsset);
-            panel1.Controls.Add(btnDeleteAsset);
-            panel1.Location = new Point(5, 5);
+            panel1.Controls.Add(btnClose);
+            panel1.Controls.Add(lblLogo);
+            panel1.Location = new Point(5, 3);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1397, 79);
+            panel1.Size = new Size(1027, 81);
             panel1.TabIndex = 4;
             // 
-            // label1
+            // lblLogo
             // 
-            label1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 24F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.FromArgb(255, 192, 128);
-            label1.Location = new Point(473, 18);
-            label1.Name = "label1";
-            label1.Size = new Size(241, 54);
-            label1.TabIndex = 0;
-            label1.Text = "ScotishGlen";
-            label1.TextAlign = ContentAlignment.TopCenter;
+            lblLogo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblLogo.Font = new Font("Segoe UI", 24F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            lblLogo.ForeColor = Color.FromArgb(255, 192, 128);
+            lblLogo.Location = new Point(359, 4);
+            lblLogo.Name = "lblLogo";
+            lblLogo.Size = new Size(243, 56);
+            lblLogo.TabIndex = 0;
+            lblLogo.Text = "ScotishGlen";
+            lblLogo.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // panel2
+            // 
+            panel2.BackColor = Color.DimGray;
+            panel2.Controls.Add(btnAddAsset);
+            panel2.Controls.Add(btnDeleteAsset);
+            panel2.Location = new Point(5, 86);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(107, 361);
+            panel2.TabIndex = 5;
+            // 
+            // btnClose
+            // 
+            btnClose.BackColor = Color.IndianRed;
+            btnClose.Cursor = Cursors.Hand;
+            btnClose.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClose.ForeColor = SystemColors.ButtonHighlight;
+            btnClose.Location = new Point(971, 7);
+            btnClose.Name = "btnClose";
+            btnClose.Size = new Size(38, 32);
+            btnClose.TabIndex = 1;
+            btnClose.Text = "X";
+            btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 128);
-            ClientSize = new Size(1254, 450);
+            ClientSize = new Size(1038, 450);
             ControlBox = false;
+            Controls.Add(panel2);
             Controls.Add(panel1);
             Controls.Add(gridAsseList);
             Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -125,7 +153,7 @@
             Text = "Assets Tracking List";
             ((System.ComponentModel.ISupportInitialize)gridAsseList).EndInit();
             panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            panel2.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -135,6 +163,8 @@
         private Button btnDeleteAsset;
         private DataGridView gridAsseList;
         private Panel panel1;
-        private Label label1;
+        private Label lblLogo;
+        private Panel panel2;
+        private Button btnClose;
     }
 }
