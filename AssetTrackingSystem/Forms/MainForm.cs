@@ -1,3 +1,7 @@
+using AssetTrackingSystem.Forms.Models;
+using AssetTrackingSystem.Forms.Services;
+using System.Data;
+
 namespace AssetTrackingSystem
 {
     public partial class MainForm : Form
@@ -5,8 +9,45 @@ namespace AssetTrackingSystem
         public MainForm()
         {
             InitializeComponent();
+            ReadAsset();
         }
 
+        private void ReadAsset()
+        {
+            DataTable dataTable = new DataTable();
+            dataTable.Columns.Add("ID");
+            dataTable.Columns.Add("Model");
+            dataTable.Columns.Add("Manufacturer");
+            dataTable.Columns.Add("Type");
+            dataTable.Columns.Add("IP");
+            dataTable.Columns.Add("Purchase");
+            dataTable.Columns.Add("Notes");
+            dataTable.Columns.Add("Employee Name");
+
+
+            AssetProcesses processes = new AssetProcesses();
+            List<Asset> assets = processes.DisplayAllAssets();
+
+            foreach (Asset asset in assets)
+            {
+                DataRow row = dataTable.NewRow();
+
+                row["ID"] = asset.id;
+                row["Model"] = asset.model;
+                row["Manufacturer"] = asset.manufacturer;
+                row["Type"] = asset.type;
+                row["IP"] = asset.ipAddress;
+                row["Purchase"] = asset.purchaseDate;
+                row["Notes"] = asset.textNotes;
+                row["Employee Name"] = asset.employeeInfo.firstName + " " + asset.employeeInfo.lastName;
+
+
+                dataTable.Rows.Add(row);
+            } //end foreach
+
+
+            this.gridAsseList.DataSource = dataTable;
+        }
         private void btnAddAsset_Click(object sender, EventArgs e)
         {
 

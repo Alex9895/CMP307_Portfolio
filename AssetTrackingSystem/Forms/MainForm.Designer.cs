@@ -30,10 +30,10 @@
         {
             btnAddAsset = new Button();
             btnDeleteAsset = new Button();
-            dataGridView1 = new DataGridView();
+            gridAsseList = new DataGridView();
             panel1 = new Panel();
             label1 = new Label();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gridAsseList).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -68,20 +68,20 @@
             btnDeleteAsset.Text = "Delete";
             btnDeleteAsset.UseVisualStyleBackColor = false;
             // 
-            // dataGridView1
+            // gridAsseList
             // 
-            dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dataGridView1.BackgroundColor = SystemColors.ButtonHighlight;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(5, 90);
-            dataGridView1.MultiSelect = false;
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowHeadersVisible = false;
-            dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridView1.Size = new Size(1245, 357);
-            dataGridView1.TabIndex = 3;
+            gridAsseList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            gridAsseList.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            gridAsseList.BackgroundColor = SystemColors.ButtonHighlight;
+            gridAsseList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            gridAsseList.Location = new Point(5, 90);
+            gridAsseList.MultiSelect = false;
+            gridAsseList.Name = "gridAsseList";
+            gridAsseList.RowHeadersVisible = false;
+            gridAsseList.RowHeadersWidth = 51;
+            gridAsseList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            gridAsseList.Size = new Size(1245, 357);
+            gridAsseList.TabIndex = 3;
             // 
             // panel1
             // 
@@ -118,12 +118,12 @@
             ClientSize = new Size(1254, 450);
             ControlBox = false;
             Controls.Add(panel1);
-            Controls.Add(dataGridView1);
+            Controls.Add(gridAsseList);
             Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             FormBorderStyle = FormBorderStyle.None;
             Name = "MainForm";
             Text = "Assets Tracking List";
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gridAsseList).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ResumeLayout(false);
@@ -133,7 +133,7 @@
         #endregion
         private Button btnAddAsset;
         private Button btnDeleteAsset;
-        private DataGridView dataGridView1;
+        private DataGridView gridAsseList;
         private Panel panel1;
         private Label label1;
     }
