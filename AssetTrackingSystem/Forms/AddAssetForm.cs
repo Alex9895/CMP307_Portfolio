@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace AssetTrackingSystem.Forms
 {
-    public partial class AddAsset : Form
+    public partial class AddAssetForm : Form
     {
-        public AddAsset()
+        public AddAssetForm()
         {
             InitializeComponent();
         }

@@ -1,6 +1,6 @@
 ﻿namespace AssetTrackingSystem.Forms
 {
-    partial class AddAsset
+    partial class AddAssetForm
     {
         /// <summary>
         /// Required designer variable.
