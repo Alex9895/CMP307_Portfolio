@@ -1,3 +1,4 @@
+using AssetTrackingSystem.Forms;
 using AssetTrackingSystem.Forms.Models;
 using AssetTrackingSystem.Forms.Services;
 using System.Data;
@@ -50,6 +51,12 @@ namespace AssetTrackingSystem
         }
         private void btnAddAsset_Click(object sender, EventArgs e)
         {
+            AddAssetForm form = new AddAssetForm();
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                // update this list
+                ReadAsset();
+            }
 
         }
 
