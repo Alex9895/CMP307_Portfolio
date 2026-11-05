@@ -201,6 +201,7 @@
             btnSaveAsset.TabIndex = 17;
             btnSaveAsset.Text = "Save";
             btnSaveAsset.UseVisualStyleBackColor = false;
+            btnSaveAsset.Click += btnSaveAsset_Click;
             // 
             // btnCansel
             // 
@@ -220,7 +221,7 @@
             lbId.Size = new Size(0, 20);
             lbId.TabIndex = 19;
             // 
-            // AddAsset
+            // AddAssetForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -246,7 +247,7 @@
             Controls.Add(lblManufacturer);
             Controls.Add(lblSystemName);
             Controls.Add(lblAsset);
-            Name = "AddAsset";
+            Name = "AddAssetForm";
             Text = "AddAsset";
             ResumeLayout(false);
             PerformLayout();

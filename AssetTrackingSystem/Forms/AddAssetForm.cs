@@ -1,4 +1,6 @@
-﻿using System;
+﻿using AssetTrackingSystem.Forms.Models;
+using AssetTrackingSystem.Forms.Services;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +17,36 @@ namespace AssetTrackingSystem.Forms
         public AddAssetForm()
         {
             InitializeComponent();
+            displayComboBox();
+        }
+        public void displayComboBox()
+        {
+            List<Employee> employees = EmployeeProcesses.DisplaEmployeesName();
+            cmbEmployee.DataSource = employees;
+            cmbEmployee.DisplayMember = "fullName";
+            cmbEmployee.ValueMember = "Employeeid";
+            cmbEmployee.SelectedIndex = 0;
+        }
+
+        private void btnSaveAsset_Click(object sender, EventArgs e)
+        {
+            Asset asset = new Asset();
+            asset.id = 0;
+            asset.systemName = this.tbSystemName.Text;
+            asset.model = this.tbModel.Text;
+            asset.manufacturer = this.tbManufacturer.Text;
+            asset.type = this.tbType.Text;
+            asset.ipAddress = this.tbIp.Text;
+            asset.purchaseDate = this.tbPurchase.Text;
+            asset.textNotes = this.tbText.Text;
+            
+            Employee employee = new Employee();
+            employee.Employeeid = Convert.ToInt32(this.cmbEmployee.SelectedValue);
+            asset.employeeInfo = employee;
+
+            AssetProcesses process = new AssetProcesses();
+            process.AddAsset(asset);
+            this.DialogResult |= DialogResult.OK;
         }
     }
 }

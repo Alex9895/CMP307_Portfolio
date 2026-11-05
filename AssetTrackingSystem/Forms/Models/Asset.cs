@@ -17,6 +17,7 @@ namespace AssetTrackingSystem.Forms.Models
         public string purchaseDate { get; set; }
         public string textNotes { get; set; }
         public Employee employeeInfo { get; set; }
+
         public Asset()
         {
 

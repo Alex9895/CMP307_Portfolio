@@ -10,8 +10,13 @@ namespace AssetTrackingSystem.Forms.Services
 {
     public class AssetProcesses
     {
+        // Stores the connection details required to connect to MySQL
         private static string constring = "Server=lochnagar.abertay.ac.uk;Database=sql2512576;User=sql2512576;Password=genius-remains-shark-ryan;";
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns>A list of all assets and the names of their assigned employees</returns>
         public List<Asset> DisplayAllAssets()
         {
             List<Asset> assets = new List<Asset>();
@@ -46,21 +51,26 @@ namespace AssetTrackingSystem.Forms.Services
 
                                 assets.Add(asset);
 
-                            } //end while
-                        } // end using reader
-                    } // end mySQL command
-                } // end using connection
-            } // end try
+                            } // end while loop
+                        } // MySqlDataReader
+                    } // end MySqlCommand
+                } // end MySqlConnection
+            } // end try block
 
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-            } // end catch
+            } // end catch block
 
             return assets;
 
         } // end displayALLAssets method
 
+        /// <summary>
+        /// Retrieves an asset from database using their id 
+        /// </summary>
+        /// <param name="id"> Asset id number in the Database</param>
+        /// <returns>The Asset object if found,or null otherwise</returns>
         public Asset GetAssetById(int id)
         {
             try
@@ -88,17 +98,46 @@ namespace AssetTrackingSystem.Forms.Services
 
                                 return asset;
 
-                            } // end if
-                        } // end reader
+                            } // end if statement
+                        } // end MySqlDataReader
                     } // end command
-                } // end connection
-            } //end try
+                } // end MySqlConnection
+            } //end try block
 
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
-            } // end catch
+            } // end catch block
+
             return null;
-        } // end GetAssetById
+
+        } // end GetAssetById method
+        public void AddAsset(Asset asset)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(constring))
+                {
+                    connection.Open();
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.addAsset, connection))
+                    {
+                        command.Parameters.AddWithValue("@systemName", asset.systemName);
+                        command.Parameters.AddWithValue("@model", asset.model);
+                        command.Parameters.AddWithValue("@manufacturer", asset.manufacturer);
+                        command.Parameters.AddWithValue("@type", asset.type);
+                        command.Parameters.AddWithValue("@ipAddress", asset.ipAddress);
+                        command.Parameters.AddWithValue("@purchaseDate", asset.purchaseDate);
+                        command.Parameters.AddWithValue("@textNotes", asset.textNotes);
+                        command.Parameters.AddWithValue("@employee_id", asset.employeeInfo.Employeeid);
+
+                        command.ExecuteNonQuery();
+                    }// end command
+                } // end coonection
+            } // end try 
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            } // end catch
+        } // ends CreateAasset method
     }
 }
