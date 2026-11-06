@@ -1,4 +1,4 @@
-﻿using AssetTrackingSystem.Forms.Models;
+﻿using AssetTrackingSystem.Models;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AssetTrackingSystem.Forms.Services
+namespace AssetTrackingSystem.Services
 {
     public class EmployeeProcesses
     {
@@ -86,5 +86,30 @@ namespace AssetTrackingSystem.Forms.Services
             return employees;
 
         } // end displayALLAssets method
+
+        public void createEmployee(Employee employee)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(constring))
+                {
+                    connection.Open();
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.addEmployee, connection))
+                    {
+                        command.Parameters.AddWithValue("@firstName", employee.firstName);
+                        command.Parameters.AddWithValue("@lastName", employee.lastName);
+                        command.Parameters.AddWithValue("@email", employee.email);
+                        command.Parameters.AddWithValue("@departmentId", employee.departmentInfo.Id);
+
+                        command.ExecuteNonQuery();
+                    }// end command
+                } // end coonection
+            } // end try 
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            } // end catch
+        } // ends CreateAasset method
+
     }
 }

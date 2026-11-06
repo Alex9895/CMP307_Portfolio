@@ -1,4 +1,4 @@
-﻿using AssetTrackingSystem.Forms.Models;
+﻿using AssetTrackingSystem.Models;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AssetTrackingSystem.Forms.Services
+namespace AssetTrackingSystem.Services
 {
     public class AssetProcesses
     {

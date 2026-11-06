@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AssetTrackingSystem.Forms.Services
+namespace AssetTrackingSystem.Services
 {
     public class Sql_commands
     {
@@ -23,12 +24,15 @@ namespace AssetTrackingSystem.Forms.Services
 
         public static string getSingleEmployee = "";
 
-        public static string addEmployee = "";
+        public static string addEmployee = "INSERT INTO asset_employee (name, lastName, email, department_id) VALUES " +
+            "(@firstName, @lastName, @email, @departmentId);";
 
         public static string updateEmployee = "";
 
         public static string deleteEmployee = "";
 
         public static string displayEmployeesName = "SELECT `employee_id`,`name`, `lastName` FROM asset_employee;";
+
+        public static string getDepartments = "SELECT * FROM departments";
     }
 }

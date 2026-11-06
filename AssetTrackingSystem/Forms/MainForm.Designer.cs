@@ -32,9 +32,9 @@
             btnDeleteAsset = new Button();
             gridAsseList = new DataGridView();
             panel1 = new Panel();
+            btnClose = new Button();
             lblLogo = new Label();
             panel2 = new Panel();
-            btnClose = new Button();
             ((System.ComponentModel.ISupportInitialize)gridAsseList).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -101,6 +101,20 @@
             panel1.Size = new Size(1027, 81);
             panel1.TabIndex = 4;
             // 
+            // btnClose
+            // 
+            btnClose.BackColor = Color.IndianRed;
+            btnClose.Cursor = Cursors.Hand;
+            btnClose.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClose.ForeColor = SystemColors.ButtonHighlight;
+            btnClose.Location = new Point(971, 7);
+            btnClose.Name = "btnClose";
+            btnClose.Size = new Size(38, 32);
+            btnClose.TabIndex = 1;
+            btnClose.Text = "X";
+            btnClose.UseVisualStyleBackColor = false;
+            btnClose.Click += btnClose_Click;
+            // 
             // lblLogo
             // 
             lblLogo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -115,6 +129,7 @@
             // 
             // panel2
             // 
+            panel2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panel2.BackColor = Color.DimGray;
             panel2.Controls.Add(btnAddAsset);
             panel2.Controls.Add(btnDeleteAsset);
@@ -122,20 +137,6 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(107, 361);
             panel2.TabIndex = 5;
-            // 
-            // btnClose
-            // 
-            btnClose.BackColor = Color.IndianRed;
-            btnClose.Cursor = Cursors.Hand;
-            btnClose.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClose.ForeColor = SystemColors.ButtonHighlight;
-            btnClose.Location = new Point(971, 7);
-            btnClose.Name = "btnClose";
-            btnClose.Size = new Size(38, 32);
-            btnClose.TabIndex = 1;
-            btnClose.Text = "X";
-            btnClose.UseVisualStyleBackColor = false;
-            btnClose.Click += btnClose_Click;
             // 
             // MainForm
             // 

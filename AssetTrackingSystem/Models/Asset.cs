@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AssetTrackingSystem.Forms.Models
+namespace AssetTrackingSystem.Models
 {
     public class Asset
     {

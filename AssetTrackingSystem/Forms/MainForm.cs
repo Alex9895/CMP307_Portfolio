@@ -1,6 +1,6 @@
 using AssetTrackingSystem.Forms;
-using AssetTrackingSystem.Forms.Models;
-using AssetTrackingSystem.Forms.Services;
+using AssetTrackingSystem.Models;
+using AssetTrackingSystem.Services;
 using System.Data;
 
 namespace AssetTrackingSystem
@@ -17,6 +17,7 @@ namespace AssetTrackingSystem
         {
             DataTable dataTable = new DataTable();
             dataTable.Columns.Add("ID");
+            dataTable.Columns.Add("System Name");
             dataTable.Columns.Add("Model");
             dataTable.Columns.Add("Manufacturer");
             dataTable.Columns.Add("Type");
@@ -34,6 +35,7 @@ namespace AssetTrackingSystem
                 DataRow row = dataTable.NewRow();
 
                 row["ID"] = asset.id;
+                row["System Name"] = asset.systemName;
                 row["Model"] = asset.model;
                 row["Manufacturer"] = asset.manufacturer;
                 row["Type"] = asset.type;
@@ -41,7 +43,6 @@ namespace AssetTrackingSystem
                 row["Purchase"] = asset.purchaseDate;
                 row["Notes"] = asset.textNotes;
                 row["Employee Name"] = asset.employeeInfo.firstName + " " + asset.employeeInfo.lastName;
-
 
                 dataTable.Rows.Add(row);
             } //end foreach

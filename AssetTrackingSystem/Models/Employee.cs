@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace AssetTrackingSystem.Forms.Models
+namespace AssetTrackingSystem.Models
 {
     public class Employee
     {
@@ -12,6 +12,7 @@ namespace AssetTrackingSystem.Forms.Models
         public string firstName { get; set; }
         public string lastName { get; set; }
         public string email { get; set; }
+        public Department departmentInfo { get; set; }
         public string fullName
         {
             get { return firstName + " " + lastName; }

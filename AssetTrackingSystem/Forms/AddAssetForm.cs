@@ -1,5 +1,5 @@
-﻿using AssetTrackingSystem.Forms.Models;
-using AssetTrackingSystem.Forms.Services;
+﻿using AssetTrackingSystem.Models;
+using AssetTrackingSystem.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -38,8 +38,9 @@ namespace AssetTrackingSystem.Forms
             asset.type = this.tbType.Text;
             asset.ipAddress = this.tbIp.Text;
             asset.purchaseDate = this.tbPurchase.Text;
+            //asset.purchaseDate = this.dateTimePicker.Value.ToString("yyyy-MM-dd");
             asset.textNotes = this.tbText.Text;
-            
+
             Employee employee = new Employee();
             employee.Employeeid = Convert.ToInt32(this.cmbEmployee.SelectedValue);
             asset.employeeInfo = employee;
@@ -47,6 +48,17 @@ namespace AssetTrackingSystem.Forms
             AssetProcesses process = new AssetProcesses();
             process.AddAsset(asset);
             this.DialogResult |= DialogResult.OK;
+        }
+
+        private void AddAssetForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCreateEmployee_Click(object sender, EventArgs e)
+        {
+            AddEmployeeForm form = new AddEmployeeForm();
+            form.ShowDialog();
         }
     }
 }
