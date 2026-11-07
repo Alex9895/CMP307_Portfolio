@@ -245,6 +245,7 @@
             btnAutoDetect.TabIndex = 20;
             btnAutoDetect.Text = "Auto Detect";
             btnAutoDetect.UseVisualStyleBackColor = false;
+            btnAutoDetect.Click += btnAutoDetect_Click;
             // 
             // btnCreateEmployee
             // 

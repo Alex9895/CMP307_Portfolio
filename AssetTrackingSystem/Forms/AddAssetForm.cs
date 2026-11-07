@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace AssetTrackingSystem.Forms
 {
@@ -59,6 +60,16 @@ namespace AssetTrackingSystem.Forms
         {
             AddEmployeeForm form = new AddEmployeeForm();
             form.ShowDialog();
+        }
+
+        private void btnAutoDetect_Click(object sender, EventArgs e)
+        {
+            SystemInfoReader infoReader = new SystemInfoReader();
+            tbSystemName.Text = infoReader.GetSystemInfo("Name");
+            tbModel.Text = infoReader.GetSystemInfo("Model");
+            tbManufacturer.Text = infoReader.GetSystemInfo("Manufacturer");
+            tbType.Text = infoReader.GetSystemInfo("SystemType");
+            tbIp.Text = infoReader.GetIpAddress();
         }
     }
 }
