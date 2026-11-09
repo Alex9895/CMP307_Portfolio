@@ -167,7 +167,7 @@
             Controls.Add(lnlLastName);
             Controls.Add(lblName);
             Name = "AddEmployeeForm";
-            Text = "AddEmployeeForm";
+            Text = "Add Employee Form";
             panel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();

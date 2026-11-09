@@ -1,4 +1,16 @@
-﻿using System;
+﻿/*
+ * Project: Asset Tracking System
+ * 
+ * This is the Employee class which stores information about an employee such as their first name, 
+ * last name, and email address. 
+ * It also stores information about the department where the employee works.
+ *
+ * Author: Aleksandrs Doroscenko.
+ * Student number: 2512576
+ * Created: 01/11/2026
+ */
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,6 +30,9 @@ namespace AssetTrackingSystem.Models
             get { return firstName + " " + lastName; }
         }
 
+        /// <summary>
+        /// Constructor used to create a new Employee object
+        /// </summary>
         public Employee()
         {
 

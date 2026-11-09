@@ -1,4 +1,15 @@
-﻿using System;
+﻿/*
+ * Project: Asset Tracking System
+ * 
+ * This is the SystemInfoReader class, which contains methods for getting the computer's 
+ * IP4 address and system name, model, manufacturer, and type.  
+ *
+ * Author: Aleksandrs Doroscenko.
+ * Student number: 2512576
+ * Created: 07/11/2026
+ */
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Management;
@@ -10,13 +21,26 @@ namespace AssetTrackingSystem.Services
 {
     internal class SystemInfoReader
     {
+        /// <summary>
+        /// Get and returns the device's IP4 address
+        /// Reference: https://www.youtube.com/watch?v=U-uaxv30xzc
+        /// </summary>
         public string GetIpAddress()
         {
+            // Stores the computer network information.
             IPHostEntry iph;
+
+            // Empty string to store the Ip address
             string myip = "";
+
+            // Gets the computer's host name 
             iph = Dns.GetHostEntry(Dns.GetHostName());
+
+            // Iterates through the IP addresses 
             foreach (IPAddress ip in iph.AddressList)
             {
+
+                // Checks if the IP address is ip4
                 if (ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
                 {
                     myip = ip.ToString();
@@ -25,13 +49,25 @@ namespace AssetTrackingSystem.Services
 
             return myip.ToString();
         }
+
+        /// <summary>
+        /// Get information about the computer using System information.
+        /// </summary>
+        /// <param name="requestedInfo">Name of requested computer information to retrieve</param>
+        /// Reference: https://www.windowsscripting.com/scripts/?slug=get-computer-system-info-report-c
+        /// <returns>requested info:system name,model, manufacturer, system type</returns>
         public string GetSystemInfo(string requestedInfo)
         {
+            // Empty string to store requested information
             string systemInfo = "";
+
+            // WMI instrument for requested information in Win32_ComputerSystem
             ManagementObjectSearcher searcher = new ManagementObjectSearcher($"SELECT {requestedInfo} FROM Win32_ComputerSystem");
 
+            // Iterates through the search result
             foreach (ManagementObject item in searcher.Get())
             {
+                // Gets and convert to string requested information
                 systemInfo = item[requestedInfo].ToString();
             }
             return systemInfo;

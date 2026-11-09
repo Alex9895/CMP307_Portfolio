@@ -58,7 +58,6 @@
             label6 = new Label();
             label7 = new Label();
             label8 = new Label();
-            dateTimePicker = new DateTimePicker();
             panel1 = new Panel();
             lblLogo = new Label();
             lblFormName = new Label();
@@ -131,7 +130,7 @@
             // lblPurchaseDate
             // 
             lblPurchaseDate.AutoSize = true;
-            lblPurchaseDate.Location = new Point(452, 261);
+            lblPurchaseDate.Location = new Point(429, 349);
             lblPurchaseDate.Name = "lblPurchaseDate";
             lblPurchaseDate.Size = new Size(103, 20);
             lblPurchaseDate.TabIndex = 7;
@@ -140,7 +139,7 @@
             // lblNotes
             // 
             lblNotes.AutoSize = true;
-            lblNotes.Location = new Point(452, 361);
+            lblNotes.Location = new Point(429, 264);
             lblNotes.Name = "lblNotes";
             lblNotes.Size = new Size(48, 20);
             lblNotes.TabIndex = 8;
@@ -186,15 +185,15 @@
             // tbPurchase
             // 
             tbPurchase.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            tbPurchase.Location = new Point(439, 470);
+            tbPurchase.Location = new Point(429, 372);
             tbPurchase.Name = "tbPurchase";
-            tbPurchase.Size = new Size(268, 27);
+            tbPurchase.Size = new Size(233, 27);
             tbPurchase.TabIndex = 14;
             // 
             // tbText
             // 
             tbText.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            tbText.Location = new Point(452, 384);
+            tbText.Location = new Point(429, 296);
             tbText.Name = "tbText";
             tbText.Size = new Size(233, 27);
             tbText.TabIndex = 15;
@@ -322,7 +321,7 @@
             // 
             label7.AutoSize = true;
             label7.ForeColor = SystemColors.ControlDarkDark;
-            label7.Location = new Point(618, 273);
+            label7.Location = new Point(595, 340);
             label7.Name = "label7";
             label7.Size = new Size(67, 20);
             label7.TabIndex = 28;
@@ -332,18 +331,11 @@
             // 
             label8.AutoSize = true;
             label8.ForeColor = SystemColors.ControlDarkDark;
-            label8.Location = new Point(618, 361);
+            label8.Location = new Point(595, 273);
             label8.Name = "label8";
             label8.Size = new Size(67, 20);
             label8.TabIndex = 29;
             label8.Text = "Optional";
-            // 
-            // dateTimePicker
-            // 
-            dateTimePicker.Location = new Point(452, 296);
-            dateTimePicker.Name = "dateTimePicker";
-            dateTimePicker.Size = new Size(233, 27);
-            dateTimePicker.TabIndex = 30;
             // 
             // panel1
             // 
@@ -383,7 +375,6 @@
             ClientSize = new Size(801, 764);
             Controls.Add(lblFormName);
             Controls.Add(panel1);
-            Controls.Add(dateTimePicker);
             Controls.Add(label8);
             Controls.Add(label7);
             Controls.Add(label6);
@@ -415,8 +406,7 @@
             Controls.Add(lblSystemName);
             Controls.Add(lblAsset);
             Name = "AddAssetForm";
-            Text = "la";
-            Load += AddAssetForm_Load;
+            Text = "Add Asset Form";
             panel1.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -454,7 +444,6 @@
         private Label label6;
         private Label label7;
         private Label label8;
-        private DateTimePicker dateTimePicker;
         private Panel panel1;
         private Label lblLogo;
         private Label lblFormName;

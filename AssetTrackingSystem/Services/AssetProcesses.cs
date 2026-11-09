@@ -1,4 +1,18 @@
-﻿using AssetTrackingSystem.Models;
+﻿/*
+ * Project: Asset Tracking System
+ * 
+ * This is the AssetProcesses class, which connects to the MySQL database 
+ * and manages asset information.
+ *
+ * Author: Aleksandrs Doroscenko.
+ * Student number: 2512576
+ * 
+ * References: https://www.youtube.com/watch?v=T8Mq8_Y7tgY&t=1227s
+ *             https://learn.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqldatareader.isdbnull?view=netframework-4.8.1
+ * Created: 02/11/2026
+ */
+
+using AssetTrackingSystem.Models;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
@@ -39,8 +53,26 @@ namespace AssetTrackingSystem.Services
                                 asset.manufacturer = reader.GetString(3);
                                 asset.type = reader.GetString(4);
                                 asset.ipAddress = reader.GetString(5).ToString();
-                                asset.purchaseDate = reader.GetDateTime(6).ToString();
-                                asset.textNotes = reader.GetString(7);
+
+                                if (!reader.IsDBNull(6))
+                                {
+                                    asset.purchaseDate = reader.GetDateTime(6).ToString();
+                                }
+                                else
+                                {
+                                    asset.purchaseDate = null;
+                                    
+                                }
+
+                                if (!reader.IsDBNull(7))
+                                {
+                                    asset.textNotes = reader.GetString(7);
+                                    
+                                }
+                                else
+                                {
+                                    asset.textNotes = null;
+                                }
 
                                 Employee employee = new Employee();
                                 employee.Employeeid = reader.GetInt32(8);

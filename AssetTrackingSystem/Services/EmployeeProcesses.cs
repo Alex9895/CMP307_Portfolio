@@ -1,4 +1,17 @@
-﻿using AssetTrackingSystem.Models;
+﻿/*
+ * Project: Asset Tracking System
+ * 
+ * This is the EmployeeProcesses class, which connects to the MySQL database 
+ * and manages employee information.
+ *
+ * Author: Aleksandrs Doroscenko.
+ * Student number: 2512576
+ * 
+ * Reference: https://www.youtube.com/watch?v=T8Mq8_Y7tgY&t=1227s
+ * Created: 02/11/2026
+ */
+
+using AssetTrackingSystem.Models;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
@@ -105,9 +118,11 @@ namespace AssetTrackingSystem.Services
                     }// end command
                 } // end coonection
             } // end try 
+
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+
             } // end catch
         } // ends CreateAasset method
 

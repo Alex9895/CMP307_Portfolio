@@ -12,7 +12,6 @@ namespace AssetTrackingSystem
             InitializeComponent();
             ReadAsset();
         }
-
         private void ReadAsset()
         {
             DataTable dataTable = new DataTable();
@@ -25,7 +24,6 @@ namespace AssetTrackingSystem
             dataTable.Columns.Add("Purchase");
             dataTable.Columns.Add("Notes");
             dataTable.Columns.Add("Employee Name");
-
 
             AssetProcesses processes = new AssetProcesses();
             List<Asset> assets = processes.DisplayAllAssets();
@@ -58,7 +56,6 @@ namespace AssetTrackingSystem
                 // update this list
                 ReadAsset();
             }
-
         }
 
         private void btnClose_Click(object sender, EventArgs e)

@@ -96,9 +96,9 @@
             panel1.BorderStyle = BorderStyle.Fixed3D;
             panel1.Controls.Add(btnClose);
             panel1.Controls.Add(lblLogo);
-            panel1.Location = new Point(5, 3);
+            panel1.Location = new Point(5, 1);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1027, 81);
+            panel1.Size = new Size(1027, 83);
             panel1.TabIndex = 4;
             // 
             // btnClose
@@ -144,12 +144,11 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 128);
             ClientSize = new Size(1038, 450);
-            ControlBox = false;
             Controls.Add(panel2);
             Controls.Add(panel1);
             Controls.Add(gridAsseList);
             Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            FormBorderStyle = FormBorderStyle.None;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "MainForm";
             Text = "Assets Tracking List";
             ((System.ComponentModel.ISupportInitialize)gridAsseList).EndInit();
