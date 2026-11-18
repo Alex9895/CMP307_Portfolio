@@ -35,6 +35,7 @@
             btnClose = new Button();
             lblLogo = new Label();
             panel2 = new Panel();
+            btnUpdateAsset = new Button();
             ((System.ComponentModel.ISupportInitialize)gridAsseList).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -43,7 +44,7 @@
             // btnAddAsset
             // 
             btnAddAsset.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnAddAsset.BackColor = SystemColors.InactiveCaption;
+            btnAddAsset.BackColor = Color.Khaki;
             btnAddAsset.Cursor = Cursors.Hand;
             btnAddAsset.FlatAppearance.BorderColor = Color.FromArgb(255, 128, 0);
             btnAddAsset.FlatAppearance.BorderSize = 2;
@@ -66,12 +67,13 @@
             btnDeleteAsset.FlatAppearance.BorderSize = 2;
             btnDeleteAsset.FlatStyle = FlatStyle.Flat;
             btnDeleteAsset.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDeleteAsset.Location = new Point(3, 54);
+            btnDeleteAsset.Location = new Point(3, 104);
             btnDeleteAsset.Name = "btnDeleteAsset";
             btnDeleteAsset.Size = new Size(98, 44);
             btnDeleteAsset.TabIndex = 2;
             btnDeleteAsset.Text = "Delete";
             btnDeleteAsset.UseVisualStyleBackColor = false;
+            btnDeleteAsset.Click += btnDeleteAsset_Click;
             // 
             // gridAsseList
             // 
@@ -131,12 +133,30 @@
             // 
             panel2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panel2.BackColor = Color.DimGray;
+            panel2.Controls.Add(btnUpdateAsset);
             panel2.Controls.Add(btnAddAsset);
             panel2.Controls.Add(btnDeleteAsset);
             panel2.Location = new Point(5, 86);
             panel2.Name = "panel2";
             panel2.Size = new Size(107, 361);
             panel2.TabIndex = 5;
+            // 
+            // btnUpdateAsset
+            // 
+            btnUpdateAsset.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnUpdateAsset.BackColor = SystemColors.GradientActiveCaption;
+            btnUpdateAsset.Cursor = Cursors.Hand;
+            btnUpdateAsset.FlatAppearance.BorderColor = Color.FromArgb(255, 128, 0);
+            btnUpdateAsset.FlatAppearance.BorderSize = 2;
+            btnUpdateAsset.FlatStyle = FlatStyle.Flat;
+            btnUpdateAsset.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUpdateAsset.Location = new Point(3, 54);
+            btnUpdateAsset.Name = "btnUpdateAsset";
+            btnUpdateAsset.Size = new Size(98, 44);
+            btnUpdateAsset.TabIndex = 3;
+            btnUpdateAsset.Text = "Update";
+            btnUpdateAsset.UseVisualStyleBackColor = false;
+            btnUpdateAsset.Click += btnUpdateAsset_Click;
             // 
             // MainForm
             // 
@@ -166,5 +186,6 @@
         private Label lblLogo;
         private Panel panel2;
         private Button btnClose;
+        private Button btnUpdateAsset;
     }
 }

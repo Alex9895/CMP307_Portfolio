@@ -128,6 +128,13 @@ namespace AssetTrackingSystem.Services
                                 asset.purchaseDate = reader.GetDateTime(6).ToString();
                                 asset.textNotes = reader.GetString(7);
 
+                                Employee employee = new Employee();
+                                employee.Employeeid = reader.GetInt32(8);
+                                employee.firstName = reader.GetString(9);
+                                employee.lastName = reader.GetString(10);
+
+                                asset.employeeInfo = employee;
+
                                 return asset;
 
                             } // end if statement
@@ -171,5 +178,54 @@ namespace AssetTrackingSystem.Services
                 Console.WriteLine("Exception: " + ex.ToString());
             } // end catch
         } // ends CreateAasset method
+
+        public void updateAsset(Asset asset)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(constring))
+                {
+                    connection.Open();
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.updateAsset, connection))
+                    {
+                        command.Parameters.AddWithValue("@systemName", asset.systemName);
+                        command.Parameters.AddWithValue("@model", asset.model);
+                        command.Parameters.AddWithValue("@manufacturer", asset.manufacturer);
+                        command.Parameters.AddWithValue("@type", asset.type);
+                        command.Parameters.AddWithValue("@ipAddress", asset.ipAddress);
+                        command.Parameters.AddWithValue("@purchaseDate", asset.purchaseDate);
+                        command.Parameters.AddWithValue("@textNotes", asset.textNotes);
+                        command.Parameters.AddWithValue("@employee_id", asset.employeeInfo.Employeeid);
+
+                        command.ExecuteNonQuery();  
+                    } // end command
+                } // end connection
+            } // end try
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            } // end catch
+        }// end  update method
+
+        
+        public void DeleteAsset(int id)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(constring))
+                {
+                    connection.Open();
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.deleteAsset, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", id);
+                        command.ExecuteNonQuery();
+                    } // end command
+                } // end connection
+            } // end try
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            } // end catch
+        }// end  delete method
     }
 }

@@ -10,6 +10,7 @@
 using AssetTrackingSystem.Models;
 using AssetTrackingSystem.Services;
 using MySqlX.XDevAPI.Common;
+using Org.BouncyCastle.Tls.Crypto;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -33,7 +34,6 @@ namespace AssetTrackingSystem.Forms
             tbSystemName.Enabled = true;
             tbManufacturer.Enabled = true;
             tbModel.Enabled = true;
-            tbSystemName.Enabled = true;
             tbIp.Enabled = true;
             tbType.Enabled = true;
         }
@@ -51,7 +51,25 @@ namespace AssetTrackingSystem.Forms
             cmbEmployee.ValueMember = "Employeeid";
             cmbEmployee.SelectedIndex = 0;
         }
+       
+        private int assetId = 0;
 
+        public void updateAsset(Asset asset)
+        {
+            this.Text = "Edit Asset Details";
+            this.tbSystemName.Text = asset.systemName;
+            this.tbManufacturer.Text = asset.manufacturer;
+            this.tbIp.Text=asset.ipAddress;
+            this.tbModel.Text = asset.model;
+            this.tbType.Text = asset.type;
+            this.tbText.Text = asset.textNotes;
+            this.tbPurchase.Text = asset.purchaseDate;
+            this.cmbEmployee.SelectedValue = asset.employeeInfo.Employeeid;
+
+            this.assetId = asset.id;
+
+
+        }
         private void btnSaveAsset_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(tbSystemName.Text))
@@ -86,7 +104,7 @@ namespace AssetTrackingSystem.Forms
 
            
             Asset asset = new Asset();
-            asset.id = 0;
+            asset.id = this.assetId;
             asset.systemName = this.tbSystemName.Text;
             asset.model = this.tbModel.Text;
             asset.manufacturer = this.tbManufacturer.Text;
@@ -116,7 +134,17 @@ namespace AssetTrackingSystem.Forms
             asset.employeeInfo = employee;
 
             AssetProcesses process = new AssetProcesses();
-            process.AddAsset(asset);
+
+            if (assetId ==0)
+            {
+                process.AddAsset(asset);
+            }
+            else
+            {
+                process.updateAsset(asset);
+            }
+
+           
             MessageBox.Show("Asset created successfully!!!");
             this.DialogResult = DialogResult.OK;
         }
@@ -140,7 +168,6 @@ namespace AssetTrackingSystem.Forms
             tbSystemName.Enabled = false;
             tbManufacturer.Enabled = false;
             tbModel.Enabled = false;
-            tbSystemName.Enabled = false;
             tbIp.Enabled = false;
             tbType.Enabled = false;
         }

@@ -62,5 +62,48 @@ namespace AssetTrackingSystem
         {
             this.Close();
         }
+
+        private void btnDeleteAsset_Click(object sender, EventArgs e)
+        {
+            var val = this.gridAsseList.SelectedRows[0].Cells[0].Value.ToString();
+            if (val == null || val.Length == 0) return;
+
+            int assetId = int.Parse(val);
+
+            // display confirm message
+            DialogResult dialogResult = MessageBox.Show("Are you sure you want do delete this asset?"
+                                                        , "Delete Asset", MessageBoxButtons.YesNo);
+            if (dialogResult == DialogResult.No)
+            {
+                return;
+            }
+
+            AssetProcesses process = new AssetProcesses();
+            process.DeleteAsset(assetId);
+
+            //update assets list
+            ReadAsset();
+        }
+
+        private void btnUpdateAsset_Click(object sender, EventArgs e)
+        {
+            var val = this.gridAsseList.SelectedRows[0].Cells[0].Value.ToString();
+            if (val == null || val.Length == 0) return;
+
+            int assetId = int.Parse(val);
+
+            AssetProcesses process = new AssetProcesses();
+            var asset = process.GetAssetById(assetId);
+
+            if (asset == null) return;
+
+            AddAssetForm form = new AddAssetForm();
+            form.updateAsset(asset);
+            if (form.ShowDialog() == DialogResult.OK)
+            {
+                //update assets list
+                ReadAsset();    
+            }
+        }
     }
 }
