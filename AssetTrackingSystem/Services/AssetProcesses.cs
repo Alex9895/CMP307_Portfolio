@@ -78,7 +78,6 @@ namespace AssetTrackingSystem.Services
                                 employee.Employeeid = reader.GetInt32(8);
                                 employee.firstName = reader.GetString(9);
                                 employee.lastName = reader.GetString(10);
-
                                 asset.employeeInfo = employee;
 
                                 assets.Add(asset);
@@ -188,6 +187,7 @@ namespace AssetTrackingSystem.Services
                     connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.updateAsset, connection))
                     {
+                        command.Parameters.AddWithValue("@id", asset.id);
                         command.Parameters.AddWithValue("@systemName", asset.systemName);
                         command.Parameters.AddWithValue("@model", asset.model);
                         command.Parameters.AddWithValue("@manufacturer", asset.manufacturer);

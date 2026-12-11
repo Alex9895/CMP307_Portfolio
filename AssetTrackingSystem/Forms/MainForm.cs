@@ -10,6 +10,7 @@ namespace AssetTrackingSystem
         public MainForm()
         {
             InitializeComponent();
+            this.StartPosition = FormStartPosition.CenterScreen;
             ReadAsset();
         }
         private void ReadAsset()
@@ -102,8 +103,15 @@ namespace AssetTrackingSystem
             if (form.ShowDialog() == DialogResult.OK)
             {
                 //update assets list
-                ReadAsset();    
+                ReadAsset();
             }
+        }
+
+        private void btnEmployees_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            new EmployeesForm().ShowDialog();
+            this.Show();
         }
     }
 }

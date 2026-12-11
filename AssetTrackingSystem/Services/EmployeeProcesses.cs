@@ -25,7 +25,7 @@ namespace AssetTrackingSystem.Services
     {
         // Stores the connection details required to connect to MySQL
         private static string constring = "Server=lochnagar.abertay.ac.uk;Database=sql2512576;User=sql2512576;Password=genius-remains-shark-ryan;";
-        public List<Employee> DisplayAllEmployees()
+        public static List<Employee> DisplayAllEmployees()
         {
             List<Employee> employees = new List<Employee>();
             try
@@ -45,6 +45,10 @@ namespace AssetTrackingSystem.Services
                                 employee.firstName = reader.GetString(1);
                                 employee.lastName = reader.GetString(2);
                                 employee.email = reader.GetString(3);
+
+                                Department employeeDepartment = new Department();
+                                employeeDepartment.Name = reader.GetString(5);
+                                employee.departmentInfo = employeeDepartment;
 
                                 employees.Add(employee);
 
@@ -71,7 +75,7 @@ namespace AssetTrackingSystem.Services
                 using (MySqlConnection connection = new MySqlConnection(constring))
                 {
                     connection.Open();
-                    using (MySqlCommand command = new MySqlCommand(Sql_commands.displayEmployeesName, connection))
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.getAllEmployee, connection))
 
                     {
                         using (MySqlDataReader reader = command.ExecuteReader())
@@ -82,6 +86,7 @@ namespace AssetTrackingSystem.Services
                                 employee.Employeeid = reader.GetInt32(0);
                                 employee.firstName = reader.GetString(1);
                                 employee.lastName = reader.GetString(2);
+                                employee.email = reader.GetString(3);
 
                                 employees.Add(employee);
 
