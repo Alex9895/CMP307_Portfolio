@@ -28,7 +28,7 @@ namespace AssetTrackingSystem.Services
         private static string constring = "Server=lochnagar.abertay.ac.uk;Database=sql2512576;User=sql2512576;Password=genius-remains-shark-ryan;";
 
         /// <summary>
-        /// 
+        /// Retrieves all assets records from the database
         /// </summary>
         /// <returns>A list of all assets and the names of their assigned employees</returns>
         public List<Asset> DisplayAllAssets()
@@ -56,7 +56,7 @@ namespace AssetTrackingSystem.Services
 
                                 if (!reader.IsDBNull(6))
                                 {
-                                    asset.purchaseDate = reader.GetDateTime(6).ToString();
+                                    asset.purchaseDate = reader.GetDateTime(6).ToString("yyyy-MM-dd");
                                 }
                                 else
                                 {
@@ -79,6 +79,48 @@ namespace AssetTrackingSystem.Services
                                 employee.firstName = reader.GetString(9);
                                 employee.lastName = reader.GetString(10);
                                 asset.employeeInfo = employee;
+
+                                assets.Add(asset);
+
+                            } // end while loop
+                        } // MySqlDataReader
+                    } // end MySqlCommand
+                } // end MySqlConnection
+            } // end try block
+
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            } // end catch block
+
+            return assets;
+
+        } // end displayALLAssets method
+
+
+        /// <summary>
+        /// Retrieves assets records from the database
+        /// </summary>
+        /// <returns>A list of all assets</returns>
+        public static List<Asset> DisplayAssetsItems()
+        {
+            List<Asset> assets = new List<Asset>();
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(constring))
+                {
+                    connection.Open();
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.AssetGetALL, connection))
+
+                    {
+                        using (MySqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Asset asset = new Asset();
+                                asset.id = reader.GetInt32(0);
+                                asset.systemName = reader.GetString(1);
+                                asset.model = reader.GetString(2);
 
                                 assets.Add(asset);
 
@@ -124,8 +166,26 @@ namespace AssetTrackingSystem.Services
                                 asset.manufacturer = reader.GetString(3);
                                 asset.type = reader.GetString(4);
                                 asset.ipAddress = reader.GetString(5).ToString();
-                                asset.purchaseDate = reader.GetDateTime(6).ToString();
-                                asset.textNotes = reader.GetString(7);
+
+                                if (!reader.IsDBNull(6))
+                                {
+                                    asset.purchaseDate = reader.GetDateTime(6).ToString("yyyy-MM-dd");
+                                }
+                                else
+                                {
+                                    asset.purchaseDate = null;
+
+                                }
+
+                                if (!reader.IsDBNull(7))
+                                {
+                                    asset.textNotes = reader.GetString(7);
+
+                                }
+                                else
+                                {
+                                    asset.textNotes = null;
+                                }
 
                                 Employee employee = new Employee();
                                 employee.Employeeid = reader.GetInt32(8);
@@ -150,6 +210,11 @@ namespace AssetTrackingSystem.Services
             return null;
 
         } // end GetAssetById method
+
+        /// <summary>
+        /// Create a new hardware asset record in the database
+        /// </summary>
+        /// <param name="asset">The hardware asset object containing information to be inserted</param>
         public void AddAsset(Asset asset)
         {
             try
@@ -178,6 +243,10 @@ namespace AssetTrackingSystem.Services
             } // end catch
         } // ends CreateAasset method
 
+        /// <summary>
+        /// Updates an existing hardware's information in the database. 
+        /// </summary>
+        /// <param name="asset">The hardware object containing updated information</param>
         public void updateAsset(Asset asset)
         {
             try
@@ -207,8 +276,11 @@ namespace AssetTrackingSystem.Services
             } // end catch
         }// end  update method
 
-        
-        public void DeleteAsset(int id)
+        /// <summary>
+        /// Delete an hardware asset record from the database
+        /// </summary>
+        /// <param name="id">The id of the hardware asset to be deleted</param>
+        public bool DeleteAsset(int id)
         {
             try
             {
@@ -218,13 +290,15 @@ namespace AssetTrackingSystem.Services
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.deleteAsset, connection))
                     {
                         command.Parameters.AddWithValue("@id", id);
-                        command.ExecuteNonQuery();
+                        int rows = command.ExecuteNonQuery();
+                        return rows > 0;
                     } // end command
                 } // end connection
             } // end try
             catch (Exception ex)
             {
                 Console.WriteLine("Exception: " + ex.ToString());
+                return false;
             } // end catch
         }// end  delete method
     }
