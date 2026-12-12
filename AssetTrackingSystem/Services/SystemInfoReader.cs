@@ -55,7 +55,7 @@ namespace AssetTrackingSystem.Services
         /// </summary>
         /// <param name="requestedInfo">Name of requested computer information to retrieve</param>
         /// Reference: https://www.windowsscripting.com/scripts/?slug=get-computer-system-info-report-c
-        /// <returns>requested info:system name,model, manufacturer, system type</returns>
+        /// <returns>requested info</returns>
         public string GetSystemInfo(string requestedInfo)
         {
             // Empty string to store requested information
@@ -71,6 +71,30 @@ namespace AssetTrackingSystem.Services
                 systemInfo = item[requestedInfo].ToString();
             }
             return systemInfo;
+        }
+
+        /// <summary>
+        /// Get information about the computer's OS.
+        /// </summary>
+        /// <param name="requestedInfo">Name of requested computer information to retrieve</param>
+        /// Reference: https://gist.github.com/sharat/3904874
+        /// <returns>requested info</returns>
+        public string GetSoftwareInfo(string requestedInfo)
+        {
+            // Empty string to store requested information
+            string softwareInfo = "";
+
+
+            // WMI instrument for requested information in Win32_ComputerSystem
+            ManagementObjectSearcher searcher = new ManagementObjectSearcher($"SELECT {requestedInfo} FROM Win32_OperatingSystem");
+
+            // Iterates through the search result
+            foreach (ManagementObject item in searcher.Get())
+            {
+                // Gets and convert to string requested information
+                softwareInfo = item[requestedInfo].ToString();
+            }
+            return softwareInfo;
         }
     }
 }
