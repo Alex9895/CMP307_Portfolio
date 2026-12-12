@@ -7,6 +7,9 @@
  * Author: Aleksandrs Doroscenko.
  * Student number: 2512576
  * Created: 07/11/2026
+ * 
+ * 12/12/2026 - Added GetSoftwareInfo() 
+ *
  */
 
 using System;

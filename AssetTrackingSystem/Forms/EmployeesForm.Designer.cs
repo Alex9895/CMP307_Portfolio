@@ -62,7 +62,7 @@
             btnAddAsset.TabIndex = 1;
             btnAddAsset.Text = "Add";
             btnAddAsset.UseVisualStyleBackColor = false;
-            btnAddAsset.Click += btnAddAsset_Click;
+            btnAddAsset.Click += btnAddEmployee_Click;
             // 
             // btnDeleteAsset
             // 
@@ -79,7 +79,7 @@
             btnDeleteAsset.TabIndex = 2;
             btnDeleteAsset.Text = "Delete";
             btnDeleteAsset.UseVisualStyleBackColor = false;
-            btnDeleteAsset.Click += btnDeleteAsset_Click;
+            btnDeleteAsset.Click += btnDeleteEmployee_Click;
             // 
             // gridAsseList
             // 
@@ -147,7 +147,7 @@
             btnUpdateAsset.TabIndex = 3;
             btnUpdateAsset.Text = "Update";
             btnUpdateAsset.UseVisualStyleBackColor = false;
-            btnUpdateAsset.Click += btnUpdateAsset_Click;
+            btnUpdateAsset.Click += btnUpdateEmployee_Click;
             // 
             // button1
             // 
@@ -187,9 +187,9 @@
             lblScreen.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             lblScreen.Location = new Point(320, 16);
             lblScreen.Name = "lblScreen";
-            lblScreen.Size = new Size(122, 25);
+            lblScreen.Size = new Size(130, 25);
             lblScreen.TabIndex = 6;
-            lblScreen.Text = "Software List";
+            lblScreen.Text = "Employee list ";
             // 
             // btbSoftware
             // 
@@ -203,8 +203,9 @@
             btbSoftware.Name = "btbSoftware";
             btbSoftware.Size = new Size(98, 44);
             btbSoftware.TabIndex = 5;
-            btbSoftware.Text = "Employees";
+            btbSoftware.Text = "Software";
             btbSoftware.UseVisualStyleBackColor = false;
+            btbSoftware.Click += btbSoftware_Click;
             // 
             // btnAssets
             // 

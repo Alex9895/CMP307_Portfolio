@@ -40,6 +40,7 @@
             lblLogo = new Label();
             panel1 = new Panel();
             lblFormName = new Label();
+            btnCansel = new Button();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -111,9 +112,9 @@
             // btnSaveEmployee
             // 
             btnSaveEmployee.BackColor = Color.PaleGreen;
-            btnSaveEmployee.Location = new Point(212, 419);
+            btnSaveEmployee.Location = new Point(212, 416);
             btnSaveEmployee.Name = "btnSaveEmployee";
-            btnSaveEmployee.Size = new Size(94, 29);
+            btnSaveEmployee.Size = new Size(94, 38);
             btnSaveEmployee.TabIndex = 8;
             btnSaveEmployee.Text = "Save";
             btnSaveEmployee.UseVisualStyleBackColor = false;
@@ -149,12 +150,24 @@
             lblFormName.TabIndex = 11;
             lblFormName.Text = "Employee details";
             // 
+            // btnCansel
+            // 
+            btnCansel.BackColor = Color.FromArgb(255, 192, 192);
+            btnCansel.Location = new Point(51, 416);
+            btnCansel.Name = "btnCansel";
+            btnCansel.Size = new Size(94, 38);
+            btnCansel.TabIndex = 19;
+            btnCansel.Text = "Cancel";
+            btnCansel.UseVisualStyleBackColor = false;
+            btnCansel.Click += btnCansel_Click;
+            // 
             // AddEmployeeForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveBorder;
             ClientSize = new Size(379, 466);
+            Controls.Add(btnCansel);
             Controls.Add(lblFormName);
             Controls.Add(panel1);
             Controls.Add(btnSaveEmployee);
@@ -187,5 +200,6 @@
         private Label lblLogo;
         private Panel panel1;
         private Label lblFormName;
+        private Button btnCansel;
     }
 }

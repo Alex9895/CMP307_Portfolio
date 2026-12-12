@@ -33,12 +33,12 @@ namespace AssetTrackingSystem.Services
 
         public static string getAllEmployee = "SELECT asset_employee.*, departments.department_name FROM asset_employee, departments WHERE asset_employee.department_id = departments.id;";
 
-        public static string getSingleEmployee = "SELECT asset_employee.employee_id, asset_employee.name, asset_employee.lastName, asset_employee.email, departments.department_name FROM asset_employee INNER JOIN departments ON asset_employee.department_id = departments.id WHERE asset_employee.employee_id = @id;";
+        public static string getSingleEmployee = "SELECT asset_employee.*, departments.* FROM asset_employee JOIN departments WHERE asset_employee.department_id = departments.id AND asset_employee.employee_id = @id;";
 
         public static string addEmployee = "INSERT INTO asset_employee (name, lastName, email, department_id) VALUES " +
                                            "(@firstName, @lastName, @email, @departmentId);";
 
-        public static string updateEmployee = "UPDATE asset_employee SET employee_id=@id, name=@name, lastName=@lastName, email=@email, department_id=@departmentId WHERE employee_id=@id; ";
+        public static string updateEmployee = "UPDATE asset_employee SET name=@name, lastName=@lastName, email=@email, department_id=@departmentId WHERE employee_id=@id; ";
 
         public static string deleteEmployee = "DELETE FROM asset_employee WHERE employee_id=@id";
 
@@ -57,5 +57,7 @@ namespace AssetTrackingSystem.Services
         public static string updateSoftware = "UPDATE asset_software SET softwareName=@softwareName, softwareVersion=@softwareVersion, Date=@Date, asset_id=@asset_id WHERE software_id=@softwareID";
 
         public static string deleteSoftware = "DELETE FROM asset_software WHERE software_id=@software_id;";
+
+        public static string getEmployeeRecord = "SELECT asset_employee.*, departments.department_name, assets.manufacturer, assets.type, assets.model, asset_software.softwareName FROM asset_employee LEFT JOIN departments ON asset_employee.department_id = departments.id LEFT JOIN assets ON asset_employee.employee_id = assets.employee_id LEFT JOIN asset_software ON assets.id = asset_software.asset_id WHERE asset_employee.employee_id = employee_id; ";
     }
 }

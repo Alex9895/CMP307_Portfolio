@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblAsset = new Label();
             lblSystemName = new Label();
             lblManufacturer = new Label();
             lblIp = new Label();
@@ -63,15 +62,6 @@
             lblFormName = new Label();
             panel1.SuspendLayout();
             SuspendLayout();
-            // 
-            // lblAsset
-            // 
-            lblAsset.AutoSize = true;
-            lblAsset.Location = new Point(20, 163);
-            lblAsset.Name = "lblAsset";
-            lblAsset.Size = new Size(63, 20);
-            lblAsset.TabIndex = 0;
-            lblAsset.Text = "Asset ID";
             // 
             // lblSystemName
             // 
@@ -224,8 +214,9 @@
             btnCansel.Name = "btnCansel";
             btnCansel.Size = new Size(94, 38);
             btnCansel.TabIndex = 18;
-            btnCansel.Text = "Cansel";
+            btnCansel.Text = "Cancel";
             btnCansel.UseVisualStyleBackColor = false;
+            btnCansel.Click += btnCansel_Click;
             // 
             // lbId
             // 
@@ -238,7 +229,7 @@
             // btnAutoDetect
             // 
             btnAutoDetect.BackColor = Color.FromArgb(192, 255, 192);
-            btnAutoDetect.Location = new Point(20, 223);
+            btnAutoDetect.Location = new Point(20, 186);
             btnAutoDetect.Name = "btnAutoDetect";
             btnAutoDetect.Size = new Size(100, 37);
             btnAutoDetect.TabIndex = 20;
@@ -404,7 +395,6 @@
             Controls.Add(lblIp);
             Controls.Add(lblManufacturer);
             Controls.Add(lblSystemName);
-            Controls.Add(lblAsset);
             Name = "AddAssetForm";
             Text = "Add Asset Form";
             panel1.ResumeLayout(false);
@@ -413,8 +403,6 @@
         }
 
         #endregion
-
-        private Label lblAsset;
         private Label lblSystemName;
         private Label lblManufacturer;
         private Label lblIp;

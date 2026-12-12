@@ -25,6 +25,11 @@ namespace AssetTrackingSystem.Services
     {
         // Stores the connection details required to connect to MySQL
         private static string constring = "Server=lochnagar.abertay.ac.uk;Database=sql2512576;User=sql2512576;Password=genius-remains-shark-ryan;";
+
+        /// <summary>
+        /// Retrieves all employee records from the database
+        /// </summary>
+        /// <returns>A list of all employees</returns>
         public static List<Employee> DisplayAllEmployees()
         {
             List<Employee> employees = new List<Employee>();
@@ -105,6 +110,58 @@ namespace AssetTrackingSystem.Services
 
         } // end displayALLAssets method
 
+        /// <summary>
+        /// Retrieves an employee from database using their id 
+        /// </summary>
+        /// <param name="id"> Employee id number in the Database</param>
+        /// <returns>The Employee object if found,or null otherwise</returns>
+        public Employee GetEmployeeById(int id)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(constring))
+                {
+                    connection.Open();
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.getSingleEmployee, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", id);
+
+                        using (MySqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                Employee employee = new Employee();
+                                employee.Employeeid = reader.GetInt32(0);
+                                employee.firstName = reader.GetString(1);
+                                employee.lastName = reader.GetString(2);
+                                employee.email = reader.GetString(3);
+
+                                Department employeeDepartment = new Department();
+                                employeeDepartment.Id = reader.GetInt32(4);
+                                employeeDepartment.Name = reader.GetString(6);
+                                employee.departmentInfo = employeeDepartment;
+
+                                return employee;
+
+                            } // end if statement
+                        } // end MySqlDataReader
+                    } // end command
+                } // end MySqlConnection
+            } //end try block
+
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            } // end catch block
+
+            return null;
+
+        } // end GetEmployeeById method
+
+        /// <summary>
+        /// Create a new employee record in the database
+        /// </summary>
+        /// <param name="employee">The employee object containing information to be inserted</param>
         public void createEmployee(Employee employee)
         {
             try
@@ -121,7 +178,7 @@ namespace AssetTrackingSystem.Services
 
                         command.ExecuteNonQuery();
                     }// end command
-                } // end coonection
+                } // end connection
             } // end try 
 
             catch (Exception ex)
@@ -129,7 +186,62 @@ namespace AssetTrackingSystem.Services
                 Console.WriteLine("Exception: " + ex.ToString());
 
             } // end catch
-        } // ends CreateAasset method
+        } // ends create method
 
+        /// <summary>
+        /// Updates an existing employee's information in the database. 
+        /// </summary>
+        /// <param name="employee">The employee object containing updated information</param>
+        public void updateEmployee(Employee employee)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(constring))
+                {
+                    connection.Open();
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.updateEmployee, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", employee.Employeeid);
+                        command.Parameters.AddWithValue("@name", employee.firstName);
+                        command.Parameters.AddWithValue("@lastName", employee.lastName);
+                        command.Parameters.AddWithValue("@email", employee.email);
+                        command.Parameters.AddWithValue("@departmentId", employee.departmentInfo.Id);
+
+                        command.ExecuteNonQuery();
+                    } // end command
+                } // end connection
+            } // end try
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            } // end catch
+        }// end  update method
+
+        /// <summary>
+        /// Delete an employee record from the database
+        /// </summary>
+        /// <param name="id">The id of the employee to be deleted</param>
+        public bool DeleteEmployee(int id)
+        {
+            try
+            {
+                using (MySqlConnection connection = new MySqlConnection(constring))
+                {
+                    connection.Open();
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.deleteEmployee, connection))
+                    {
+                        command.Parameters.AddWithValue("@id", id);
+                        int rows = command.ExecuteNonQuery();
+                        return rows > 0;
+                    } // end command
+                } // end connection
+            } // end try
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+                return false;
+            } // end catch
+        }// end  delete method
     }
 }
+

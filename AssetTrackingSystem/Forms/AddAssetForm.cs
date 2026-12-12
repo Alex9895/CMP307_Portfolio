@@ -29,6 +29,7 @@ namespace AssetTrackingSystem.Forms
         public AddAssetForm()
         {
             InitializeComponent();
+            this.StartPosition = FormStartPosition.CenterScreen;
             displayComboBox();
 
             tbSystemName.Enabled = true;
@@ -44,22 +45,27 @@ namespace AssetTrackingSystem.Forms
         /// </summary>
         public void displayComboBox()
         {
-            
+
             List<Employee> employees = EmployeeProcesses.DisplaEmployeesName();
             cmbEmployee.DataSource = employees;
             cmbEmployee.DisplayMember = "fullName";
             cmbEmployee.ValueMember = "Employeeid";
             cmbEmployee.SelectedIndex = 0;
         }
-       
+
         private int assetId = 0;
 
+        /// <summary>
+        /// Loads the selected assets information to the form fields
+        /// </summary>
+        /// <param name="asset">The hardware asset object information to be displayed and updated</param>
         public void updateAsset(Asset asset)
         {
             this.Text = "Edit Asset Details";
+
             this.tbSystemName.Text = asset.systemName;
             this.tbManufacturer.Text = asset.manufacturer;
-            this.tbIp.Text=asset.ipAddress;
+            this.tbIp.Text = asset.ipAddress;
             this.tbModel.Text = asset.model;
             this.tbType.Text = asset.type;
             this.tbText.Text = asset.textNotes;
@@ -67,9 +73,13 @@ namespace AssetTrackingSystem.Forms
             this.cmbEmployee.SelectedValue = asset.employeeInfo.Employeeid;
 
             this.assetId = asset.id;
-
-
         }
+
+        /// <summary>
+        /// Creates an asset object and assigns values from the form fields.
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event argument</param>
         private void btnSaveAsset_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(tbSystemName.Text))
@@ -102,7 +112,7 @@ namespace AssetTrackingSystem.Forms
                 return;
             }
 
-           
+
             Asset asset = new Asset();
             asset.id = this.assetId;
             asset.systemName = this.tbSystemName.Text;
@@ -135,20 +145,27 @@ namespace AssetTrackingSystem.Forms
 
             AssetProcesses process = new AssetProcesses();
 
-            if (assetId ==0)
+            if (assetId == 0)
             {
                 process.AddAsset(asset);
+                MessageBox.Show("Asset created successfully!!!");
             }
             else
             {
                 process.updateAsset(asset);
+                MessageBox.Show("Asset updated successfully!!!");
             }
 
-           
-            MessageBox.Show("Asset created successfully!!!");
+
+
             this.DialogResult = DialogResult.OK;
         }
 
+        /// <summary>
+        /// Opens the Add employee form to allow user to create a new employee
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event argument</param>
         private void btnCreateEmployee_Click(object sender, EventArgs e)
         {
             AddEmployeeForm form = new AddEmployeeForm();
@@ -156,6 +173,11 @@ namespace AssetTrackingSystem.Forms
             displayComboBox();
         }
 
+        /// <summary>
+        /// Automatically detects the hardware asset system information
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event argument</param>
         private void btnAutoDetect_Click(object sender, EventArgs e)
         {
             SystemInfoReader infoReader = new SystemInfoReader();
@@ -170,6 +192,16 @@ namespace AssetTrackingSystem.Forms
             tbModel.Enabled = false;
             tbIp.Enabled = false;
             tbType.Enabled = false;
+        }
+
+        private void lblNotes_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCansel_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

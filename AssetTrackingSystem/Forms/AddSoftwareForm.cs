@@ -52,6 +52,8 @@ namespace AssetTrackingSystem.Forms
             this.tbVersion.Text = software.softwareVersion;
             this.tbPurchase.Text = software.date;
             this.cmbSoftware.SelectedValue = software.AssetInfo.id;
+
+            softwareId = software.softwareID;
         }
 
         private void btnSaveAsset_Click(object sender, EventArgs e)

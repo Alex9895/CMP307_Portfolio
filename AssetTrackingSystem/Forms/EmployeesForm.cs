@@ -11,9 +11,9 @@ namespace AssetTrackingSystem
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;
-            ReadAsset();
+            ReadEmployee();
         }
-        private void ReadAsset()
+        private void ReadEmployee()
         {
             DataTable dataTable = new DataTable();
             dataTable.Columns.Add("ID");
@@ -33,23 +33,26 @@ namespace AssetTrackingSystem
                 row["Name"] = employee.firstName;
                 row["Surname"] = employee.lastName;
                 row["Email"] = employee.email;
-
-
                 row["Department"] = employee.departmentInfo.Name;
 
                 dataTable.Rows.Add(row);
             } //end foreach
 
-
             this.gridAsseList.DataSource = dataTable;
         }
-        private void btnAddAsset_Click(object sender, EventArgs e)
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void btnAddEmployee_Click(object sender, EventArgs e)
         {
             AddEmployeeForm form = new AddEmployeeForm();
             if (form.ShowDialog() == DialogResult.OK)
             {
                 // update this list
-                ReadAsset();
+                ReadEmployee();
             }
         }
 
@@ -58,51 +61,73 @@ namespace AssetTrackingSystem
             this.Close();
         }
 
-        private void btnDeleteAsset_Click(object sender, EventArgs e)
+        private void btnDeleteEmployee_Click(object sender, EventArgs e)
         {
-            var val = this.gridAsseList.SelectedRows[0].Cells[0].Value.ToString();
-            if (val == null || val.Length == 0) return;
+            var val = this.gridAsseList.SelectedRows[0].Cells[0].Value?.ToString();
+            if (val == null || val.Length == 0)
+            {
+                MessageBox.Show("Invalid Employee ID", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
-            int assetId = int.Parse(val);
+            int EmployeeId = int.Parse(val);
 
             // display confirm message
-            DialogResult dialogResult = MessageBox.Show("Are you sure you want do delete this asset?"
-                                                        , "Delete Asset", MessageBoxButtons.YesNo);
+            DialogResult dialogResult = MessageBox.Show("Are you sure you want do delete this Employee?"
+                                                        , "Delete Employee", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (dialogResult == DialogResult.No)
             {
                 return;
             }
 
-            AssetProcesses process = new AssetProcesses();
-            process.DeleteAsset(assetId);
+            EmployeeProcesses process = new EmployeeProcesses();
 
-            //update assets list
-            ReadAsset();
+            if (process.DeleteEmployee(EmployeeId))
+            {
+                MessageBox.Show("Employee deleted successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                //update employee's list
+                ReadEmployee();
+            }
+            else
+            {
+                MessageBox.Show("Error deleting employee", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            
         }
 
-        private void btnUpdateAsset_Click(object sender, EventArgs e)
+        private void btnUpdateEmployee_Click(object sender, EventArgs e)
         {
-            var val = this.gridAsseList.SelectedRows[0].Cells[0].Value.ToString();
+            var val = this.gridAsseList.SelectedRows[0].Cells[0].Value?.ToString();
             if (val == null || val.Length == 0) return;
 
-            int assetId = int.Parse(val);
+            int EmployeeId = int.Parse(val);
 
-            AssetProcesses process = new AssetProcesses();
-            var asset = process.GetAssetById(assetId);
+            EmployeeProcesses process = new EmployeeProcesses();
+            var employee = process.GetEmployeeById(EmployeeId);
 
-            if (asset == null) return;
+            if (employee == null) return;
 
-            AddAssetForm form = new AddAssetForm();
-            form.updateAsset(asset);
+            AddEmployeeForm form = new AddEmployeeForm();
+            form.updateEmployee(employee);
+
             if (form.ShowDialog() == DialogResult.OK)
             {
-                //update assets list
-                ReadAsset();
+                //update employees list
+                ReadEmployee();
             }
         }
 
         private void btnAssets_Click(object sender, EventArgs e)
         {
+            MainForm form = new MainForm();
+            form.Show();
+            this.Close();
+        }
+
+        private void btbSoftware_Click(object sender, EventArgs e)
+        {
+            SoftwareForm form = new SoftwareForm();
+            form.Show();
             this.Close();
         }
     }

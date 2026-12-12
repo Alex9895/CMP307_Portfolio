@@ -27,6 +27,7 @@ namespace AssetTrackingSystem.Forms
         public AddEmployeeForm()
         {
             InitializeComponent();
+            this.StartPosition = FormStartPosition.CenterScreen;
             displayDepartmentComboBox();
         }
 
@@ -44,10 +45,45 @@ namespace AssetTrackingSystem.Forms
             cmbDepartment.SelectedIndex = 0;
         }
 
+        private int employeeid = 0;
+
+        /// <summary>
+        /// Loads the selected Employee information to the form fields
+        /// </summary>
+        /// <param name="asset">The employee object information to be displayed and updated</param>
+        public void updateEmployee(Employee employee)
+        {
+            this.Text = "Edit Employee Details";
+            this.tbName.Text = employee.firstName;
+            this.tbLastName.Text = employee.lastName;
+            this.tbEmail.Text = employee.email;
+            this.cmbDepartment.SelectedValue = employee.departmentInfo.Id;
+
+            employeeid = employee.Employeeid;
+        }
         private void btnSaveEmployee_Click(object sender, EventArgs e)
         {
+
+            if (string.IsNullOrWhiteSpace(this.tbName.Text))
+            {
+                MessageBox.Show("The Name field cannot be blank");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(this.tbLastName.Text))
+            {
+                MessageBox.Show("The Last name field cannot be blank");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(this.tbEmail.Text))
+            {
+                MessageBox.Show("The Email field cannot be blank");
+                return;
+            }
+
             Employee employee = new Employee();
-            employee.Employeeid = 0;
+            employee.Employeeid = employeeid;
             employee.firstName = this.tbName.Text;
             employee.lastName = this.tbLastName.Text;
             employee.email = this.tbEmail.Text;
@@ -55,11 +91,25 @@ namespace AssetTrackingSystem.Forms
             Department department = new Department();
             department.Id = Convert.ToInt32(this.cmbDepartment.SelectedValue);
             employee.departmentInfo = department;
+
             EmployeeProcesses process = new EmployeeProcesses();
-            process.createEmployee(employee);
-            MessageBox.Show("Employee created");
+            if (employeeid == 0)
+            {
+                process.createEmployee(employee);
+                MessageBox.Show("Employee created");
+            }
+            else
+            {
+                process.updateEmployee(employee);
+                MessageBox.Show("updated successfully!!!");
+            }
             this.DialogResult = DialogResult.OK;
 
+        }
+
+        private void btnCansel_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

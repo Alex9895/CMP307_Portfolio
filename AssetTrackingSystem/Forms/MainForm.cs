@@ -39,8 +39,25 @@ namespace AssetTrackingSystem
                 row["Manufacturer"] = asset.manufacturer;
                 row["Type"] = asset.type;
                 row["IP"] = asset.ipAddress;
-                row["Purchase"] = asset.purchaseDate;
-                row["Notes"] = asset.textNotes;
+
+                if (asset.purchaseDate == null)
+                {
+                    row["Purchase"] = "NULL";
+                }
+                else
+                {
+                    row["Purchase"] = asset.purchaseDate;
+                }
+
+                if (asset.textNotes == null)
+                {
+                    row["Notes"] = "NULL";
+                }
+                else
+                {
+                    row["Notes"] = asset.textNotes;
+                }
+                    
                 row["Employee Name"] = asset.employeeInfo.firstName + " " + asset.employeeInfo.lastName;
 
                 dataTable.Rows.Add(row);
@@ -66,24 +83,35 @@ namespace AssetTrackingSystem
 
         private void btnDeleteAsset_Click(object sender, EventArgs e)
         {
-            var val = this.gridAsseList.SelectedRows[0].Cells[0].Value.ToString();
-            if (val == null || val.Length == 0) return;
+            var val = this.gridAsseList.SelectedRows[0].Cells[0].Value?.ToString();
+            if (val == null || val.Length == 0)
+            {
+                MessageBox.Show("Invalid Employee ID", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             int assetId = int.Parse(val);
 
             // display confirm message
             DialogResult dialogResult = MessageBox.Show("Are you sure you want do delete this asset?"
-                                                        , "Delete Asset", MessageBoxButtons.YesNo);
+                                                        , "Delete Asset", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (dialogResult == DialogResult.No)
             {
                 return;
             }
 
             AssetProcesses process = new AssetProcesses();
-            process.DeleteAsset(assetId);
 
-            //update assets list
-            ReadAsset();
+            if (process.DeleteAsset(assetId))
+            {
+                MessageBox.Show("Asset deleted successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                //update assets list
+                ReadAsset();
+            }
+            else
+            {
+                MessageBox.Show("Error deleting Asset", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnUpdateAsset_Click(object sender, EventArgs e)
@@ -109,9 +137,18 @@ namespace AssetTrackingSystem
 
         private void btnEmployees_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            new EmployeesForm().ShowDialog();
-            this.Show();
+           
+            EmployeesForm form = new EmployeesForm();
+            form.Show();
+            this.Close();
+        }
+
+        private void btbSoftware_Click(object sender, EventArgs e)
+        {
+            
+            SoftwareForm form = new SoftwareForm();
+            form.Show();
+            this.Close();
         }
     }
 }
