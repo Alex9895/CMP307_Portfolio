@@ -31,21 +31,31 @@ namespace AssetTrackingSystem.Services
 
         public static string deleteAsset = "DELETE FROM assets WHERE id=@id";
 
-        public static string getAllEmployee = "SELECT * FROM `asset_employee`;";
+        public static string getAllEmployee = "SELECT asset_employee.*, departments.department_name FROM asset_employee, departments WHERE asset_employee.department_id = departments.id;";
 
-        public static string getSingleEmployee = "";
+        public static string getSingleEmployee = "SELECT asset_employee.employee_id, asset_employee.name, asset_employee.lastName, asset_employee.email, departments.department_name FROM asset_employee INNER JOIN departments ON asset_employee.department_id = departments.id WHERE asset_employee.employee_id = @id;";
 
         public static string addEmployee = "INSERT INTO asset_employee (name, lastName, email, department_id) VALUES " +
                                            "(@firstName, @lastName, @email, @departmentId);";
 
-        public static string updateEmployee = "";
+        public static string updateEmployee = "UPDATE asset_employee SET employee_id=@id, name=@name, lastName=@lastName, email=@email, department_id=@departmentId WHERE employee_id=@id; ";
 
-        public static string deleteEmployee = "";
+        public static string deleteEmployee = "DELETE FROM asset_employee WHERE employee_id=@id";
 
         public static string displayEmployeesName = "SELECT `employee_id`,`name`, `lastName` FROM asset_employee;";
 
         public static string getDepartments = "SELECT * FROM departments";
 
-        public static string getLogin = "SELECT * FROM user WHERE username=@username and password_hash=@password_hash";
+        public static string getLogin = "SELECT password_hash FROM user WHERE username = @username";
+
+        public static string SoftwareGetALL = "SELECT asset_software.software_id, asset_software.softwareName, asset_software.softwareVersion, asset_software.Date, asset_software.asset_id, assets.systemName, assets.model FROM asset_software INNER JOIN assets ON asset_software.asset_id = assets.id ORDER BY assets.id DESC;";
+
+        public static string getSingleSoftware = "SELECT asset_software.*, assets.systemName, assets.model FROM asset_software JOIN assets WHERE asset_software.asset_id = assets.id AND asset_software.software_id = @id;";
+
+        public static string addSoftware = "INSERT INTO asset_software (softwareName, softwareVersion, Date, asset_id) VALUES (@softwareName, @softwareVersion, @Date, @asset_id ); ";
+
+        public static string updateSoftware = "UPDATE asset_software SET softwareName=@softwareName, softwareVersion=@softwareVersion, Date=@Date, asset_id=@asset_id WHERE software_id=@softwareID";
+
+        public static string deleteSoftware = "DELETE FROM asset_software WHERE software_id=@software_id;";
     }
 }

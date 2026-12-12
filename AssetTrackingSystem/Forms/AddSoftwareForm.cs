@@ -1,0 +1,138 @@
+﻿using AssetTrackingSystem.Models;
+using AssetTrackingSystem.Services;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace AssetTrackingSystem.Forms
+{
+    public partial class AddSoftwareForm : Form
+    {
+        public AddSoftwareForm()
+        {
+            InitializeComponent();
+            this.StartPosition = FormStartPosition.CenterScreen;
+            displayComboBox();
+
+            tbSoftwareName.Enabled = true;
+            tbVersion.Enabled = true;
+            tbPurchase.Enabled = true;
+        }
+
+        /// <summary>
+        /// Loads employee ID's and names into the Employee Combo box
+        /// Reference: https://stackoverflow.com/questions/600869/how-to-bind-a-list-to-a-combobox
+        /// </summary>
+        public void displayComboBox()
+        {
+
+            List<Asset> assets = AssetProcesses.DisplayAssetsItems();
+            cmbSoftware.DataSource = assets;
+            cmbSoftware.DisplayMember = "systemName";
+            cmbSoftware.ValueMember = "id";
+            cmbSoftware.SelectedIndex = 0;
+        }
+
+        private int softwareId = 0;
+
+        /// <summary>
+        /// Loads the selected software information to the form fields
+        /// </summary>
+        /// <param name="software">The software asset object information to be displayed and update</param>
+        public void updateSoftware(Software software)
+        {
+            this.Text = "Edit Software Details";
+            this.tbSoftwareName.Text = software.softwareName;
+            this.tbVersion.Text = software.softwareVersion;
+            this.tbPurchase.Text = software.date;
+            this.cmbSoftware.SelectedValue = software.AssetInfo.id;
+        }
+
+        private void btnSaveAsset_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(tbSoftwareName.Text))
+            {
+                MessageBox.Show("The Software Name field cannot be blank");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(tbVersion.Text))
+            {
+                MessageBox.Show("The Software version field cannot be blank");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(tbPurchase.Text))
+            {
+                MessageBox.Show("The Date field cannot be blank");
+                return;
+            }
+
+            Software software = new Software();
+            software.softwareID = softwareId;
+            software.softwareName = this.tbSoftwareName.Text;
+            software.softwareVersion = this.tbVersion.Text;
+            software.date = this.tbPurchase.Text;
+
+            if (string.IsNullOrWhiteSpace(tbPurchase.Text))
+            {
+                software.date = null;
+            }
+            else
+            {
+                software.date = this.tbPurchase.Text;
+            }
+
+            Asset asset = new Asset();
+            asset.id = Convert.ToInt32(this.cmbSoftware.SelectedValue);
+            software.AssetInfo = asset;
+
+
+
+            SoftwareProcesses process = new SoftwareProcesses();
+
+            if (softwareId == 0)
+            {
+                process.AddSoftware(software);
+                MessageBox.Show("Software created successfully!!!");
+            }
+            else
+            {
+                process.updateSoftware(software);
+                MessageBox.Show("updated successfully!!!");
+            }
+
+
+
+            this.DialogResult = DialogResult.OK;
+        }
+
+        private void btnCreateHardware_Click(object sender, EventArgs e)
+        {
+            AddAssetForm form = new AddAssetForm();
+            form.ShowDialog();
+            displayComboBox();
+        }
+
+        private void btnAutoDetect_Click(object sender, EventArgs e)
+        {
+            SystemInfoReader infoReader = new SystemInfoReader();
+            tbSoftwareName.Text = infoReader.GetSoftwareInfo("Caption");
+            tbVersion.Text = infoReader.GetSoftwareInfo("Version");
+
+            tbSoftwareName.Enabled = false;
+            tbVersion.Enabled = false;
+        }
+
+        private void btnCansel_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
+    }
+}

@@ -133,6 +133,7 @@
             btbSoftware.TabIndex = 5;
             btbSoftware.Text = "Software";
             btbSoftware.UseVisualStyleBackColor = false;
+            btbSoftware.Click += btbSoftware_Click;
             // 
             // btnEmployees
             // 
@@ -197,9 +198,9 @@
             lblScreen.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
             lblScreen.Location = new Point(320, 16);
             lblScreen.Name = "lblScreen";
-            lblScreen.Size = new Size(131, 25);
+            lblScreen.Size = new Size(101, 25);
             lblScreen.TabIndex = 6;
-            lblScreen.Text = "Hardware List";
+            lblScreen.Text = "Hardware ";
             // 
             // MainForm
             // 
