@@ -32,6 +32,7 @@
             btnDeleteAsset = new Button();
             gridAsseList = new DataGridView();
             panel1 = new Panel();
+            btmLogout = new Button();
             lblLogo = new Label();
             panel2 = new Panel();
             btnUpdateAsset = new Button();
@@ -41,10 +42,20 @@
             btbSoftware = new Button();
             btnAssets = new Button();
             panel3 = new Panel();
+            lbUserEmail = new Label();
+            lbUserSurname = new Label();
+            lbUserName = new Label();
+            lbDepartment = new Label();
+            lbEmail = new Label();
+            lbLastName = new Label();
+            lbName = new Label();
+            panel4 = new Panel();
+            lbUserDepartment = new Label();
             ((System.ComponentModel.ISupportInitialize)gridAsseList).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
+            panel4.SuspendLayout();
             SuspendLayout();
             // 
             // btnAddAsset
@@ -87,13 +98,13 @@
             gridAsseList.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             gridAsseList.BackgroundColor = SystemColors.ButtonHighlight;
             gridAsseList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            gridAsseList.Location = new Point(118, 137);
+            gridAsseList.Location = new Point(118, 142);
             gridAsseList.MultiSelect = false;
             gridAsseList.Name = "gridAsseList";
             gridAsseList.RowHeadersVisible = false;
             gridAsseList.RowHeadersWidth = 51;
             gridAsseList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            gridAsseList.Size = new Size(914, 310);
+            gridAsseList.Size = new Size(914, 345);
             gridAsseList.TabIndex = 3;
             // 
             // panel1
@@ -102,11 +113,24 @@
             panel1.AutoSize = true;
             panel1.BackColor = Color.DimGray;
             panel1.BorderStyle = BorderStyle.Fixed3D;
+            panel1.Controls.Add(btmLogout);
             panel1.Controls.Add(lblLogo);
             panel1.Location = new Point(5, 1);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1027, 64);
+            panel1.Size = new Size(1251, 64);
             panel1.TabIndex = 4;
+            // 
+            // btmLogout
+            // 
+            btmLogout.BackColor = Color.FromArgb(192, 255, 192);
+            btmLogout.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btmLogout.Location = new Point(1144, 4);
+            btmLogout.Name = "btmLogout";
+            btmLogout.Size = new Size(94, 47);
+            btmLogout.TabIndex = 2;
+            btmLogout.Text = "Logout";
+            btmLogout.UseVisualStyleBackColor = false;
+            btmLogout.Click += btmLogout_Click;
             // 
             // lblLogo
             // 
@@ -115,7 +139,7 @@
             lblLogo.ForeColor = Color.FromArgb(255, 192, 128);
             lblLogo.Location = new Point(359, 4);
             lblLogo.Name = "lblLogo";
-            lblLogo.Size = new Size(243, 56);
+            lblLogo.Size = new Size(467, 56);
             lblLogo.TabIndex = 0;
             lblLogo.Text = "ScotishGlen";
             lblLogo.TextAlign = ContentAlignment.MiddleCenter;
@@ -129,7 +153,7 @@
             panel2.Controls.Add(btnDeleteAsset);
             panel2.Location = new Point(5, 71);
             panel2.Name = "panel2";
-            panel2.Size = new Size(107, 376);
+            panel2.Size = new Size(107, 416);
             panel2.TabIndex = 5;
             // 
             // btnUpdateAsset
@@ -185,11 +209,11 @@
             // 
             lblScreen.AutoSize = true;
             lblScreen.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            lblScreen.Location = new Point(320, 16);
+            lblScreen.Location = new Point(414, 12);
             lblScreen.Name = "lblScreen";
-            lblScreen.Size = new Size(130, 25);
+            lblScreen.Size = new Size(98, 25);
             lblScreen.TabIndex = 6;
-            lblScreen.Text = "Employee list ";
+            lblScreen.Text = "Employee ";
             // 
             // btbSoftware
             // 
@@ -236,12 +260,111 @@
             panel3.Size = new Size(914, 65);
             panel3.TabIndex = 7;
             // 
+            // lbUserEmail
+            // 
+            lbUserEmail.AutoSize = true;
+            lbUserEmail.ForeColor = Color.White;
+            lbUserEmail.Location = new Point(18, 212);
+            lbUserEmail.Name = "lbUserEmail";
+            lbUserEmail.Size = new Size(54, 23);
+            lbUserEmail.TabIndex = 12;
+            lbUserEmail.Text = "Email";
+            // 
+            // lbUserSurname
+            // 
+            lbUserSurname.AutoSize = true;
+            lbUserSurname.ForeColor = Color.White;
+            lbUserSurname.Location = new Point(15, 148);
+            lbUserSurname.Name = "lbUserSurname";
+            lbUserSurname.Size = new Size(81, 23);
+            lbUserSurname.TabIndex = 11;
+            lbUserSurname.Text = "Surname";
+            // 
+            // lbUserName
+            // 
+            lbUserName.AutoSize = true;
+            lbUserName.ForeColor = Color.White;
+            lbUserName.Location = new Point(15, 87);
+            lbUserName.Name = "lbUserName";
+            lbUserName.Size = new Size(57, 23);
+            lbUserName.TabIndex = 10;
+            lbUserName.Text = "Name";
+            // 
+            // lbDepartment
+            // 
+            lbDepartment.AutoSize = true;
+            lbDepartment.ForeColor = Color.FromArgb(255, 192, 128);
+            lbDepartment.Location = new Point(18, 251);
+            lbDepartment.Name = "lbDepartment";
+            lbDepartment.Size = new Size(108, 23);
+            lbDepartment.TabIndex = 9;
+            lbDepartment.Text = "Department";
+            // 
+            // lbEmail
+            // 
+            lbEmail.AutoSize = true;
+            lbEmail.ForeColor = Color.FromArgb(255, 192, 128);
+            lbEmail.Location = new Point(18, 189);
+            lbEmail.Name = "lbEmail";
+            lbEmail.Size = new Size(54, 23);
+            lbEmail.TabIndex = 8;
+            lbEmail.Text = "Email";
+            // 
+            // lbLastName
+            // 
+            lbLastName.AutoSize = true;
+            lbLastName.ForeColor = Color.FromArgb(255, 192, 128);
+            lbLastName.Location = new Point(15, 125);
+            lbLastName.Name = "lbLastName";
+            lbLastName.Size = new Size(81, 23);
+            lbLastName.TabIndex = 7;
+            lbLastName.Text = "Surname";
+            // 
+            // lbName
+            // 
+            lbName.AutoSize = true;
+            lbName.ForeColor = Color.FromArgb(255, 192, 128);
+            lbName.Location = new Point(15, 64);
+            lbName.Name = "lbName";
+            lbName.Size = new Size(57, 23);
+            lbName.TabIndex = 6;
+            lbName.Text = "Name";
+            // 
+            // panel4
+            // 
+            panel4.BackColor = Color.DimGray;
+            panel4.Controls.Add(lbUserDepartment);
+            panel4.Controls.Add(lbUserEmail);
+            panel4.Controls.Add(lbUserSurname);
+            panel4.Controls.Add(lbUserName);
+            panel4.Controls.Add(lbDepartment);
+            panel4.Controls.Add(lbEmail);
+            panel4.Controls.Add(lbLastName);
+            panel4.Controls.Add(lbName);
+            panel4.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            panel4.ForeColor = Color.FromArgb(255, 192, 128);
+            panel4.Location = new Point(1038, 71);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(207, 414);
+            panel4.TabIndex = 8;
+            // 
+            // lbUserDepartment
+            // 
+            lbUserDepartment.AutoSize = true;
+            lbUserDepartment.ForeColor = Color.White;
+            lbUserDepartment.Location = new Point(18, 274);
+            lbUserDepartment.Name = "lbUserDepartment";
+            lbUserDepartment.Size = new Size(108, 23);
+            lbUserDepartment.TabIndex = 13;
+            lbUserDepartment.Text = "Department";
+            // 
             // EmployeesForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 128);
-            ClientSize = new Size(1038, 450);
+            ClientSize = new Size(1251, 490);
+            Controls.Add(panel4);
             Controls.Add(panel3);
             Controls.Add(panel2);
             Controls.Add(panel1);
@@ -255,6 +378,8 @@
             panel2.ResumeLayout(false);
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -273,5 +398,15 @@
         private Button btbSoftware;
         private Button btnAssets;
         private Panel panel3;
+        private Label lbUserEmail;
+        private Label lbUserSurname;
+        private Label lbUserName;
+        private Label lbDepartment;
+        private Label lbEmail;
+        private Label lbLastName;
+        private Label lbName;
+        private Panel panel4;
+        private Label lbUserDepartment;
+        private Button btmLogout;
     }
 }

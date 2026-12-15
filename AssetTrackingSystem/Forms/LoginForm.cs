@@ -15,8 +15,10 @@
  * Created: 16/11/2026
  */
 
+using AssetTrackingSystem.Models;
 using AssetTrackingSystem.Services;
 using MySql.Data.MySqlClient;
+using Org.BouncyCastle.Pqc.Crypto.Lms;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -37,45 +39,28 @@ namespace AssetTrackingSystem.Forms
             this.StartPosition = FormStartPosition.CenterScreen;
             tbPassword.PasswordChar = '*';
         }
-        private static string constring = "Server=lochnagar.abertay.ac.uk;Database=sql2512576;User=sql2512576;Password=genius-remains-shark-ryan;";
         private void btnLogin_Click(object sender, EventArgs e)
         {
+            string result = LoginProcess.LoginCheck(tbUserName.Text, tbPassword.Text);
 
-            try
+            if (result == "IT")
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
-                {
-                    connection.Open();
-                    using (MySqlCommand command = new MySqlCommand(Sql_commands.getLogin, connection))
-                    {
-                        command.Parameters.AddWithValue("@username", tbUserName.Text);
-
-                        using (MySqlDataReader reader = command.ExecuteReader())
-                        {
-                            if (reader.Read())
-                            {
-                                string hash = reader.GetString("password_hash").Trim();
-
-                                if (BCrypt.Net.BCrypt.Verify(tbPassword.Text, hash))
-                                {
-                                    MainForm form = new MainForm();
-                                    form.Show();
-                                    this.Hide();
-                                    return;
-                                }
-                            }
-                            
-                                lblMessage.Text = "Your username or password is incorrect";
-                                lblMessage.ForeColor = System.Drawing.Color.Salmon;
-                        }
-                    }
-                }
+                MainForm form = new MainForm();
+                form.Show();
+                this.Hide();
+            }
+            else if (result == "User")
+            {
+                UserForm Userform = new UserForm();
+                Userform.Show();
+                this.Hide();
+            }
+            else 
+            {
+                lblMessage.Text = result;
+                lblMessage.ForeColor = System.Drawing.Color.Salmon;
             }
 
-            catch (Exception ex)
-            {
-                MessageBox.Show("Database error: ");
-            } 
         }     
 
         /// <summary>

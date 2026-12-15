@@ -11,6 +11,7 @@ namespace AssetTrackingSystem
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;
+            ReadUserInfo();
             ReadEmployee();
         }
         private void ReadEmployee()
@@ -22,7 +23,6 @@ namespace AssetTrackingSystem
             dataTable.Columns.Add("Email");
             dataTable.Columns.Add("Department");
 
-            EmployeeProcesses processes = new EmployeeProcesses();
             List<Employee> employees = EmployeeProcesses.DisplayAllEmployees();
 
             foreach (Employee employee in employees)
@@ -92,7 +92,7 @@ namespace AssetTrackingSystem
             {
                 MessageBox.Show("Error deleting employee", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            
+
         }
 
         private void btnUpdateEmployee_Click(object sender, EventArgs e)
@@ -127,6 +127,22 @@ namespace AssetTrackingSystem
         private void btbSoftware_Click(object sender, EventArgs e)
         {
             SoftwareForm form = new SoftwareForm();
+            form.Show();
+            this.Close();
+        }
+
+        public void ReadUserInfo()
+        {
+            lbUserName.Text = Login.CurrentEmployee.firstName;
+            lbUserSurname.Text = Login.CurrentEmployee.lastName;
+            lbUserEmail.Text = Login.CurrentEmployee.email;
+            lbUserDepartment.Text = Login.CurrentEmployee.departmentInfo.Name;
+        }
+
+        private void btmLogout_Click(object sender, EventArgs e)
+        {
+            LoginForm form = new LoginForm();
+            Login.CurrentEmployee = null;
             form.Show();
             this.Close();
         }

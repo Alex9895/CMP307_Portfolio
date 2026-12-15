@@ -23,17 +23,13 @@ namespace AssetTrackingSystem.Services
 {
     public class DepartmentProcesses
     {
-        // Stores the connection details required to connect to MySQL
-        private static string constring = "Server=lochnagar.abertay.ac.uk;Database=sql2512576;User=sql2512576;Password=genius-remains-shark-ryan;";
-
         public static List<Department> DisplayDepartemnts()
         {
             List<Department> departments = new List<Department>();
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.getDepartments, connection))
 
                     {

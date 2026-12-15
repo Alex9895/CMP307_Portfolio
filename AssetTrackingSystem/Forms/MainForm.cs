@@ -11,6 +11,7 @@ namespace AssetTrackingSystem
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;
+            ReadUserInfo();
             ReadAsset();
         }
         private void ReadAsset()
@@ -26,8 +27,7 @@ namespace AssetTrackingSystem
             dataTable.Columns.Add("Notes");
             dataTable.Columns.Add("Employee Name");
 
-            AssetProcesses processes = new AssetProcesses();
-            List<Asset> assets = processes.DisplayAllAssets();
+            List<Asset> assets = AssetProcesses.DisplayAllAssets();
 
             foreach (Asset asset in assets)
             {
@@ -57,7 +57,7 @@ namespace AssetTrackingSystem
                 {
                     row["Notes"] = asset.textNotes;
                 }
-                    
+
                 row["Employee Name"] = asset.employeeInfo.firstName + " " + asset.employeeInfo.lastName;
 
                 dataTable.Rows.Add(row);
@@ -137,7 +137,7 @@ namespace AssetTrackingSystem
 
         private void btnEmployees_Click(object sender, EventArgs e)
         {
-           
+
             EmployeesForm form = new EmployeesForm();
             form.Show();
             this.Close();
@@ -145,10 +145,26 @@ namespace AssetTrackingSystem
 
         private void btbSoftware_Click(object sender, EventArgs e)
         {
-            
+
             SoftwareForm form = new SoftwareForm();
             form.Show();
             this.Close();
+        }
+
+        public void ReadUserInfo()
+        {
+            lbUserName.Text = Login.CurrentEmployee.firstName;
+            lbUserSurname.Text = Login.CurrentEmployee.lastName;
+            lbUserEmail.Text = Login.CurrentEmployee.email;
+            lbUserDepartment.Text = Login.CurrentEmployee.departmentInfo.Name;
+        }
+
+        private void btmLogout_Click(object sender, EventArgs e)
+        { 
+            LoginForm form = new LoginForm();
+            Login.CurrentEmployee = null;
+            form.Show();
+            this.Close();  
         }
     }
 }

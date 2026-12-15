@@ -101,7 +101,7 @@ namespace AssetTrackingSystem.Forms
             else
             {
                 process.updateEmployee(employee);
-                MessageBox.Show("updated successfully!!!");
+                MessageBox.Show("Updated successfully!!!");
             }
             this.DialogResult = DialogResult.OK;
 

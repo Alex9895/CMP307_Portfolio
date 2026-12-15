@@ -2,6 +2,7 @@ using AssetTrackingSystem.Forms;
 using AssetTrackingSystem.Models;
 using AssetTrackingSystem.Services;
 using System.Data;
+using System.Diagnostics;
 
 namespace AssetTrackingSystem
 {
@@ -11,7 +12,7 @@ namespace AssetTrackingSystem
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;
-            ReadSoftware();
+            ReadUserInfo();
         }
 
         /// <summary>
@@ -26,9 +27,8 @@ namespace AssetTrackingSystem
             dataTable.Columns.Add("Date");
             dataTable.Columns.Add("Hardware Name");
             dataTable.Columns.Add("Hardware Model");
-
-            SoftwareProcesses processes = new SoftwareProcesses();
-            List<Software> softwares = processes.DisplayAllSoftware();
+           
+            List<Software> softwares =  SoftwareProcesses.DisplayAllSoftware();
 
             foreach (Software software in softwares)
             {
@@ -72,9 +72,9 @@ namespace AssetTrackingSystem
             var val = this.gridAsseList.SelectedRows[0].Cells[0].Value?.ToString();
 
             if (val == null || val.Length == 0)
-            { 
-            MessageBox.Show("Invalid Software ID", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return;
+            {
+                MessageBox.Show("Invalid Software ID", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
             int software_id = int.Parse(val);
@@ -88,7 +88,7 @@ namespace AssetTrackingSystem
             }
 
             SoftwareProcesses process = new SoftwareProcesses();
-            
+
             if (process.DeleteSoftware(software_id))
             {
                 MessageBox.Show("Software deleted successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -134,6 +134,28 @@ namespace AssetTrackingSystem
         private void btbEmployee_Click(object sender, EventArgs e)
         {
             EmployeesForm form = new EmployeesForm();
+            form.Show();
+            this.Close();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            VulnerForm form = new VulnerForm();
+            form.Show();
+        }
+
+        public void ReadUserInfo()
+        {
+            lbUserName.Text = Login.CurrentEmployee.firstName;
+            lbUserSurname.Text = Login.CurrentEmployee.lastName;
+            lbUserEmail.Text = Login.CurrentEmployee.email;
+            lbUserDepartment.Text = Login.CurrentEmployee.departmentInfo.Name;
+        }
+
+        private void btmLogout_Click(object sender, EventArgs e)
+        {
+            LoginForm form = new LoginForm();
+            Login.CurrentEmployee = null;
             form.Show();
             this.Close();
         }

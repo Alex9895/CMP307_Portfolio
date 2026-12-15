@@ -46,8 +46,6 @@ namespace AssetTrackingSystem.Services
 
         public static string getDepartments = "SELECT * FROM departments";
 
-        public static string getLogin = "SELECT password_hash FROM user WHERE username = @username";
-
         public static string SoftwareGetALL = "SELECT asset_software.software_id, asset_software.softwareName, asset_software.softwareVersion, asset_software.Date, asset_software.asset_id, assets.systemName, assets.model FROM asset_software INNER JOIN assets ON asset_software.asset_id = assets.id ORDER BY assets.id DESC;";
 
         public static string getSingleSoftware = "SELECT asset_software.*, assets.systemName, assets.model FROM asset_software JOIN assets WHERE asset_software.asset_id = assets.id AND asset_software.software_id = @id;";
@@ -59,5 +57,13 @@ namespace AssetTrackingSystem.Services
         public static string deleteSoftware = "DELETE FROM asset_software WHERE software_id=@software_id;";
 
         public static string getEmployeeRecord = "SELECT asset_employee.*, departments.department_name, assets.manufacturer, assets.type, assets.model, asset_software.softwareName FROM asset_employee LEFT JOIN departments ON asset_employee.department_id = departments.id LEFT JOIN assets ON asset_employee.employee_id = assets.employee_id LEFT JOIN asset_software ON assets.id = asset_software.asset_id WHERE asset_employee.employee_id = employee_id; ";
+
+        public static string vulner_check = "SELECT software_id, softwareName, softwareVersion FROM asset_software;";
+
+        public static string GetLogin = "SELECT asset_employee.*, asset_password.*, departments.* FROM asset_employee INNER JOIN asset_password ON asset_employee.employee_id = asset_password.employee_id INNER JOIN departments ON asset_employee.department_id = departments.id WHERE asset_employee.email = @email;";
+
+        public static string GetAssetsForEmployee = "SELECT assets.*, asset_software.softwareName, asset_software.softwareVersion FROM assets LEFT JOIN asset_software ON assets.id = asset_software.asset_id WHERE assets.employee_id = @currentEmployee;";
     }
+
+
 }

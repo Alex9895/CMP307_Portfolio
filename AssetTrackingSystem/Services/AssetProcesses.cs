@@ -24,21 +24,18 @@ namespace AssetTrackingSystem.Services
 {
     public class AssetProcesses
     {
-        // Stores the connection details required to connect to MySQL
-        private static string constring = "Server=lochnagar.abertay.ac.uk;Database=sql2512576;User=sql2512576;Password=genius-remains-shark-ryan;";
-
+ 
         /// <summary>
         /// Retrieves all assets records from the database
         /// </summary>
         /// <returns>A list of all assets and the names of their assigned employees</returns>
-        public List<Asset> DisplayAllAssets()
+        public static List<Asset> DisplayAllAssets()
         {
             List<Asset> assets = new List<Asset>();
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.AssetGetALL, connection))
 
                     {
@@ -107,9 +104,8 @@ namespace AssetTrackingSystem.Services
             List<Asset> assets = new List<Asset>();
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.AssetGetALL, connection))
 
                     {
@@ -148,9 +144,8 @@ namespace AssetTrackingSystem.Services
         {
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.getSingleAsset, connection))
                     {
                         command.Parameters.AddWithValue("@id", id);
@@ -219,9 +214,8 @@ namespace AssetTrackingSystem.Services
         {
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.addAsset, connection))
                     {
                         command.Parameters.AddWithValue("@systemName", asset.systemName);
@@ -251,9 +245,8 @@ namespace AssetTrackingSystem.Services
         {
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.updateAsset, connection))
                     {
                         command.Parameters.AddWithValue("@id", asset.id);
@@ -284,9 +277,8 @@ namespace AssetTrackingSystem.Services
         {
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.deleteAsset, connection))
                     {
                         command.Parameters.AddWithValue("@id", id);
