@@ -124,9 +124,10 @@ namespace AssetTrackingSystem.Forms
 
         private void btnAutoDetect_Click(object sender, EventArgs e)
         {
-            SystemInfoReader infoReader = new SystemInfoReader();
-            tbSoftwareName.Text = infoReader.GetSoftwareInfo("Caption");
-            tbVersion.Text = infoReader.GetSoftwareInfo("Version");
+            string fullOSname = SystemInfoReader.GetSoftwareName("Caption");
+            string[] os_parts = fullOSname.Split(" ");
+            tbSoftwareName.Text = os_parts[1]+" " + os_parts[2];
+            tbVersion.Text = SystemInfoReader.GetSoftwareVersion("DisplayVersion");
 
             tbSoftwareName.Enabled = false;
             tbVersion.Enabled = false;

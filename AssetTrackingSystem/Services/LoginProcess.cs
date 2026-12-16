@@ -77,8 +77,8 @@ namespace AssetTrackingSystem.Services
 
             catch (Exception ex)
             {
-                Console.WriteLine("Database error: " + ex.ToString());
-                return "Database error. Contact IT";
+                Console.WriteLine("Database connection error.: " + ex.ToString());
+                return "Database connection error. Please contact the IT !!!";
             } // end catch block
 
         } // end method

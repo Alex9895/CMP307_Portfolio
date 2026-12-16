@@ -18,6 +18,7 @@
 using AssetTrackingSystem.Models;
 using AssetTrackingSystem.Services;
 using MySql.Data.MySqlClient;
+using MySqlX.XDevAPI.Common;
 using Org.BouncyCastle.Pqc.Crypto.Lms;
 using System;
 using System.Collections.Generic;
@@ -41,7 +42,12 @@ namespace AssetTrackingSystem.Forms
         }
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            string result = LoginProcess.LoginCheck(tbUserName.Text, tbPassword.Text);
+            if (ValidationInput.emailValidation(tbUserName.Text))
+            {
+                MessageBox.Show("Invalid format", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+           
+                string result = LoginProcess.LoginCheck(tbUserName.Text, tbPassword.Text);
 
             if (result == "IT")
             {
