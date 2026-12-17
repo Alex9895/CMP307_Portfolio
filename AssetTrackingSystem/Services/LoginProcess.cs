@@ -46,7 +46,7 @@ namespace AssetTrackingSystem.Services
 
                                     if (dep.Id == 5)
                                     {
-                                        // IT department
+                                        // IT department User
                                         return "IT";
                                     }
                                     else

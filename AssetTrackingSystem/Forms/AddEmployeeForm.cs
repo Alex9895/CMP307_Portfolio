@@ -64,21 +64,21 @@ namespace AssetTrackingSystem.Forms
         private void btnSaveEmployee_Click(object sender, EventArgs e)
         {
 
-            if (string.IsNullOrWhiteSpace(this.tbName.Text))
+            if (ValidationInput.NameValidation(tbName.Text))
             {
-                MessageBox.Show("The Name field cannot be blank");
+                MessageBox.Show("Name is empty or in an Invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(this.tbLastName.Text))
+            if (ValidationInput.NameValidation(tbLastName.Text))
             {
-                MessageBox.Show("The Last name field cannot be blank");
+                MessageBox.Show("Last name is empty or in an Invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(this.tbEmail.Text))
+            if (ValidationInput.emailValidation(tbEmail.Text))
             {
-                MessageBox.Show("The Email field cannot be blank");
+                MessageBox.Show("Email is empty or in an invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 

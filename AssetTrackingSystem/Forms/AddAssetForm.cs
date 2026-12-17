@@ -82,36 +82,47 @@ namespace AssetTrackingSystem.Forms
         /// <param name="e">The event argument</param>
         private void btnSaveAsset_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(tbSystemName.Text))
+            if (ValidationInput.AllValidation(tbSystemName.Text))
             {
-                MessageBox.Show("The System Name field cannot be blank");
+                MessageBox.Show("The System Name field is empty or in an Invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(tbManufacturer.Text))
+            if (ValidationInput.AllValidation(tbManufacturer.Text))
             {
-                MessageBox.Show("The Manufacturer field cannot be blank");
+                MessageBox.Show("The Manufacturer field is empty or in an Invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(tbIp.Text))
+            if (ValidationInput.AllValidation(tbManufacturer.Text))
             {
-                MessageBox.Show("The IP address field cannot be blank");
+                MessageBox.Show("The Manufacturer field is empty or in an Invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(tbModel.Text))
+            if (ValidationInput.IPValidation(tbIp.Text))
             {
-                MessageBox.Show("The Model field cannot be blank");
+                MessageBox.Show("The Ip field is empty or in an Invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(tbType.Text))
+            if (ValidationInput.AllValidation(tbModel.Text))
             {
-                MessageBox.Show("The Type field cannot be blank");
+                MessageBox.Show("The Model field is empty or in an Invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
+            if (ValidationInput.AllValidation(tbType.Text))
+            {
+                MessageBox.Show("The Type field is empty or in an Invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (ValidationInput.DateValidation(tbPurchase.Text))
+            {
+                MessageBox.Show("The Date is in an Invalid format (YYYY-MM-DD is required) !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             Asset asset = new Asset();
             asset.id = this.assetId;
@@ -156,8 +167,6 @@ namespace AssetTrackingSystem.Forms
                 MessageBox.Show("Asset updated successfully!!!");
             }
 
-
-
             this.DialogResult = DialogResult.OK;
         }
 
@@ -194,11 +203,11 @@ namespace AssetTrackingSystem.Forms
             tbType.Enabled = false;
         }
 
-        private void lblNotes_Click(object sender, EventArgs e)
-        {
-
-        }
-
+        /// <summary>
+        /// Closes current form
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event argument</param>
         private void btnCansel_Click(object sender, EventArgs e)
         {
             this.Close();

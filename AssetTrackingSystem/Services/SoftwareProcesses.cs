@@ -24,21 +24,17 @@ namespace AssetTrackingSystem.Services
 {
     public class SoftwareProcesses
     {
-        // Stores the connection details required to connect to MySQL
-        private static string constring = "Server=lochnagar.abertay.ac.uk;Database=sql2512576;User=sql2512576;Password=genius-remains-shark-ryan;";
-
         /// <summary>
         /// Retrieves all software assets and linked hardware records from the database
         /// </summary>
         /// <returns>A list of all software</returns>
-        public List<Software> DisplayAllSoftware()
+        public static List<Software> DisplayAllSoftware()
         {
             List<Software> softwares = new List<Software>();
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.SoftwareGetALL, connection))
 
                     {
@@ -85,9 +81,8 @@ namespace AssetTrackingSystem.Services
         {
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.getSingleSoftware, connection))
                     {
                         command.Parameters.AddWithValue("@id", id);
@@ -133,9 +128,8 @@ namespace AssetTrackingSystem.Services
         {
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.addSoftware, connection))
                     {
                         command.Parameters.AddWithValue("@softwareName", software.softwareName);
@@ -161,9 +155,8 @@ namespace AssetTrackingSystem.Services
         {
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.updateSoftware, connection))
                     {
                         command.Parameters.AddWithValue("@softwareID", software.softwareID);
@@ -190,9 +183,8 @@ namespace AssetTrackingSystem.Services
         {
             try
             {
-                using (MySqlConnection connection = new MySqlConnection(constring))
+                using (MySqlConnection connection = DatabaseConnection.Connection())
                 {
-                    connection.Open();
                     using (MySqlCommand command = new MySqlCommand(Sql_commands.deleteSoftware, connection))
                     {
                         command.Parameters.AddWithValue("@software_id", software_id);
@@ -207,6 +199,90 @@ namespace AssetTrackingSystem.Services
                 return false;
             } // end catch
         }// end  delete method
+
+        public static List<Software> VulnerabilitiesCheck()
+        {
+            List<Software> softwares = new List<Software>();
+            try
+            {
+                using (MySqlConnection connection = DatabaseConnection.Connection())
+                {
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.vulner_check, connection))
+
+                    {
+                        using (MySqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                Software software = new Software();
+                                software.softwareID = reader.GetInt32(0);
+                                software.softwareName = reader.GetString(1);
+                                software.softwareVersion = reader.GetString(2);
+                               
+                                softwares.Add(software);
+
+                            } // end while loop
+                        } // MySqlDataReader
+                    } // end MySqlCommand
+                } // end MySqlConnection
+            } // end try block
+
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            } // end catch block
+
+            return softwares;
+        } // end method
+
+        /// <summary>
+        /// Retrieves hardware and software records from the database for a single employee
+        /// </summary>
+        /// <returns>A list of assets belong to single employees</returns>
+        public static List<Software> DisplayAssetsForEmployees()
+        {
+            List<Software> softwares = new List<Software>();
+            try
+            {
+                using (MySqlConnection connection = DatabaseConnection.Connection())
+                {
+                    using (MySqlCommand command = new MySqlCommand(Sql_commands.GetAssetsForEmployee, connection))
+
+                    {
+                        command.Parameters.AddWithValue("@currentEmployee", Login.CurrentEmployee.Employeeid);
+                        using (MySqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                            
+                                Software software = new Software();
+                                software.softwareName = reader.GetString(9);
+                                software.softwareVersion = reader.GetString(10);
+                                
+                                Asset asset = new Asset();
+                                asset.id = reader.GetInt32(0);
+                                asset.model = reader.GetString(2);
+                                asset.manufacturer = reader.GetString(3);
+                                asset.type = reader.GetString(4 );
+                                asset.ipAddress = reader.GetString(5).ToString();
+
+                                software.AssetInfo = asset;
+
+                                softwares.Add(software);
+
+                            } // end while loop
+                        } // MySqlDataReader
+                    } // end MySqlCommand
+                } // end MySqlConnection
+            } // end try block
+
+            catch (Exception ex)
+            {
+                Console.WriteLine("Exception: " + ex.ToString());
+            } // end catch block
+
+            return softwares;
+        } // end displayALLAssets method
 
     }
 }

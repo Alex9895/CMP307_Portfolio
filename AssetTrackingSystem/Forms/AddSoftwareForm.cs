@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace AssetTrackingSystem.Forms
 {
@@ -58,21 +59,22 @@ namespace AssetTrackingSystem.Forms
 
         private void btnSaveAsset_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(tbSoftwareName.Text))
+
+            if (ValidationInput.AllValidation(tbSoftwareName.Text))
             {
-                MessageBox.Show("The Software Name field cannot be blank");
+                MessageBox.Show("The Software Name is empty or in an Invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(tbVersion.Text))
+            if (ValidationInput.AllValidation(tbVersion.Text))
             {
-                MessageBox.Show("The Software version field cannot be blank");
+                MessageBox.Show("The Software version is empty or in an Invalid format !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(tbPurchase.Text))
+            if (ValidationInput.DateValidation(tbPurchase.Text))
             {
-                MessageBox.Show("The Date field cannot be blank");
+                MessageBox.Show("The Date is in an Invalid format (YYYY-MM-DD is required) !!!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 

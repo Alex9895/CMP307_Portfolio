@@ -13,6 +13,7 @@ namespace AssetTrackingSystem
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;
             ReadUserInfo();
+            ReadSoftware();
         }
 
         /// <summary>
@@ -48,10 +49,10 @@ namespace AssetTrackingSystem
         }
 
         /// <summary>
-        /// 
+        /// Open the Add software form
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnAddSoftware_Click(object sender, EventArgs e)
         {
             AddSoftwareForm form = new AddSoftwareForm();
@@ -62,11 +63,21 @@ namespace AssetTrackingSystem
             }
         }
 
+        /// <summary>
+        /// Closes form
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
+        /// <summary>
+        /// Deletes the software asset and display messages
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnDeleteSoftware_Click(object sender, EventArgs e)
         {
             var val = this.gridAsseList.SelectedRows[0].Cells[0].Value?.ToString();
@@ -101,6 +112,11 @@ namespace AssetTrackingSystem
             }
         }
 
+        /// <summary>
+        /// Updates software
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnUpdateSoftware_Click(object sender, EventArgs e)
         {
             var val = this.gridAsseList.SelectedRows[0].Cells[0].Value.ToString();
@@ -123,6 +139,11 @@ namespace AssetTrackingSystem
             }
         }
 
+        /// <summary>
+        /// Opens main form and closes current one
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnAssets_Click(object sender, EventArgs e)
         {
 
@@ -131,6 +152,11 @@ namespace AssetTrackingSystem
             this.Close();
         }
 
+        /// <summary>
+        /// Opens Employees form and closes current one
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btbEmployee_Click(object sender, EventArgs e)
         {
             EmployeesForm form = new EmployeesForm();
@@ -138,12 +164,20 @@ namespace AssetTrackingSystem
             this.Close();
         }
 
+        /// <summary>
+        /// Opens vulnerability form and closes current one
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void button2_Click(object sender, EventArgs e)
         {
             VulnerForm form = new VulnerForm();
             form.Show();
         }
 
+        /// <summary>
+        /// Displays user info on labels
+        /// </summary>
         public void ReadUserInfo()
         {
             lbUserName.Text = Login.CurrentEmployee.firstName;
@@ -152,6 +186,11 @@ namespace AssetTrackingSystem
             lbUserDepartment.Text = Login.CurrentEmployee.departmentInfo.Name;
         }
 
+        /// <summary>
+        /// Opens Login form and closes current one.
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btmLogout_Click(object sender, EventArgs e)
         {
             LoginForm form = new LoginForm();
