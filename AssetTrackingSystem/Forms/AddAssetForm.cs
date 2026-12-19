@@ -1,7 +1,9 @@
 ﻿/*
  * Project: Asset Tracking System
  * 
- * This is the AddAssetForm class, which provides a from for adding new asset to the system.
+ * This is the AddAssetForm class,form for adding new asset to the system.  
+ * Provides an interface for users to interact with the system
+ * form for adding new asset to the system.
  *
  * Author: Aleksandrs Doroscenko.
  * Student number: 2512576

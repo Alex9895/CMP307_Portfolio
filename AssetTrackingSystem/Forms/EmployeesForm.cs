@@ -1,3 +1,12 @@
+/*
+ * Project: Asset Tracking System
+ * 
+ * Employee Form,that provide an interface for users to interact with the system
+ *
+ * Author: Aleksandrs Doroscenko.
+ * Student number: 2512576
+ * Created: 18/11/2026
+ */
 using AssetTrackingSystem.Forms;
 using AssetTrackingSystem.Models;
 using AssetTrackingSystem.Services;
@@ -14,6 +23,10 @@ namespace AssetTrackingSystem
             ReadUserInfo();
             ReadEmployee();
         }
+
+        /// <summary>
+        /// This method creates data table and retrieves all employee records from database
+        /// </summary>
         private void ReadEmployee()
         {
             DataTable dataTable = new DataTable();
@@ -42,10 +55,10 @@ namespace AssetTrackingSystem
         }
 
         /// <summary>
-        /// 
+        /// Opens the Add Employee form
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnAddEmployee_Click(object sender, EventArgs e)
         {
             AddEmployeeForm form = new AddEmployeeForm();
@@ -56,11 +69,21 @@ namespace AssetTrackingSystem
             }
         }
 
+        /// <summary>
+        /// Closes Form
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
+        /// <summary>
+        /// Deletes the employee record and display messages
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnDeleteEmployee_Click(object sender, EventArgs e)
         {
             var val = this.gridAsseList.SelectedRows[0].Cells[0].Value?.ToString();
@@ -95,6 +118,11 @@ namespace AssetTrackingSystem
 
         }
 
+        /// <summary>
+        /// Update employee record
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnUpdateEmployee_Click(object sender, EventArgs e)
         {
             var val = this.gridAsseList.SelectedRows[0].Cells[0].Value?.ToString();
@@ -117,6 +145,11 @@ namespace AssetTrackingSystem
             }
         }
 
+        /// <summary>
+        /// Opens Main form and closes current one
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnAssets_Click(object sender, EventArgs e)
         {
             MainForm form = new MainForm();
@@ -124,6 +157,11 @@ namespace AssetTrackingSystem
             this.Close();
         }
 
+        /// <summary>
+        /// Opens Software form and closes current one
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btbSoftware_Click(object sender, EventArgs e)
         {
             SoftwareForm form = new SoftwareForm();
@@ -131,6 +169,9 @@ namespace AssetTrackingSystem
             this.Close();
         }
 
+        /// <summary>
+        /// Reads user info
+        /// </summary>
         public void ReadUserInfo()
         {
             lbUserName.Text = Login.CurrentEmployee.firstName;
@@ -139,6 +180,11 @@ namespace AssetTrackingSystem
             lbUserDepartment.Text = Login.CurrentEmployee.departmentInfo.Name;
         }
 
+        /// <summary>
+        /// Opens Login form and closes current one.
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btmLogout_Click(object sender, EventArgs e)
         {
             LoginForm form = new LoginForm();

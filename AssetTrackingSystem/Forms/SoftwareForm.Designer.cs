@@ -105,7 +105,7 @@
             gridAsseList.RowHeadersVisible = false;
             gridAsseList.RowHeadersWidth = 51;
             gridAsseList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            gridAsseList.Size = new Size(914, 349);
+            gridAsseList.Size = new Size(937, 349);
             gridAsseList.TabIndex = 3;
             // 
             // panel1
@@ -118,7 +118,7 @@
             panel1.Controls.Add(lblLogo);
             panel1.Location = new Point(5, 1);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1240, 64);
+            panel1.Size = new Size(1263, 64);
             panel1.TabIndex = 4;
             // 
             // btmLogout
@@ -140,7 +140,7 @@
             lblLogo.ForeColor = Color.FromArgb(255, 192, 128);
             lblLogo.Location = new Point(359, 4);
             lblLogo.Name = "lblLogo";
-            lblLogo.Size = new Size(456, 56);
+            lblLogo.Size = new Size(479, 56);
             lblLogo.TabIndex = 0;
             lblLogo.Text = "ScotishGlen";
             lblLogo.TextAlign = ContentAlignment.MiddleCenter;
@@ -364,7 +364,7 @@
             panel4.ForeColor = Color.FromArgb(255, 192, 128);
             panel4.Location = new Point(1038, 71);
             panel4.Name = "panel4";
-            panel4.Size = new Size(207, 414);
+            panel4.Size = new Size(230, 414);
             panel4.TabIndex = 8;
             // 
             // lbUserDepartment
@@ -382,7 +382,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 128);
-            ClientSize = new Size(1251, 489);
+            ClientSize = new Size(1274, 489);
             Controls.Add(panel4);
             Controls.Add(panel3);
             Controls.Add(panel2);

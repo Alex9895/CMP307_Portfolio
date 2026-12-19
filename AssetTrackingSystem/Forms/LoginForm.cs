@@ -1,7 +1,7 @@
 ﻿/*
  * Project: Asset Tracking System
  * 
- * This is the LoginForm
+ * This is the LoginForm that provide an interface for users to interact with the system
  *
  * Author: Aleksandrs Doroscenko.
  * Student number: 2512576
@@ -34,12 +34,20 @@ namespace AssetTrackingSystem.Forms
 {
     public partial class LoginForm : Form
     {
+        
         public LoginForm()
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;
             tbPassword.PasswordChar = '*';
         }
+
+        /// <summary>
+        /// Handles the login button click event.
+        /// It validates and checks info entered by user  using the LoginProcesses class.
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnLogin_Click(object sender, EventArgs e)
         {
             if (ValidationInput.emailValidation(tbUserName.Text))
@@ -70,7 +78,7 @@ namespace AssetTrackingSystem.Forms
         }     
 
         /// <summary>
-        ///  Show or hides the password typed in the password text box.
+        ///  Shows or hides the password typed in the password text box.
         /// </summary>
         /// <param name="sender">The checkbox that raised the event</param>
         /// <param name="e">Event data for the CheckedChanged event</param>

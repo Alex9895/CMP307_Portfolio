@@ -1,4 +1,15 @@
-﻿using System;
+﻿/*
+ * Project: Asset Tracking System
+ * 
+ * This is the Vulnerabilities class, which stores information about vulnerabilities such 
+ * as risk id, risk type, risk score, description, and date and software id and name.
+ * 
+ *
+ * Author: Aleksandrs Doroscenko.
+ * Student number: 2512576
+ * Created: 10/12/2026
+ */
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;

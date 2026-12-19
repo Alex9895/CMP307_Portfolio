@@ -1,3 +1,12 @@
+/*
+ * Project: Asset Tracking System
+ * 
+ * Main Form,that provide an interface for users to interact with the system
+ *
+ * Author: Aleksandrs Doroscenko.
+ * Student number: 2512576
+ * Created: 18/11/2026
+ */
 using AssetTrackingSystem.Forms;
 using AssetTrackingSystem.Models;
 using AssetTrackingSystem.Services;
@@ -14,6 +23,9 @@ namespace AssetTrackingSystem
             ReadUserInfo();
             ReadAsset();
         }
+        /// <summary>
+        /// This method creates data table and retrieves all Assets records from database
+        /// </summary>
         private void ReadAsset()
         {
             DataTable dataTable = new DataTable();
@@ -66,6 +78,11 @@ namespace AssetTrackingSystem
 
             this.gridAsseList.DataSource = dataTable;
         }
+        /// <summary>
+        /// Opens the Add asset form
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnAddAsset_Click(object sender, EventArgs e)
         {
             AddAssetForm form = new AddAssetForm();
@@ -76,11 +93,21 @@ namespace AssetTrackingSystem
             }
         }
 
+        /// <summary>
+        /// Closes form
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
         }
 
+        /// <summary>
+        /// Deletes the software asset and display messages
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnDeleteAsset_Click(object sender, EventArgs e)
         {
             var val = this.gridAsseList.SelectedRows[0].Cells[0].Value?.ToString();
@@ -114,6 +141,11 @@ namespace AssetTrackingSystem
             }
         }
 
+        /// <summary>
+        /// Updates asset using AssetProcesses class
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnUpdateAsset_Click(object sender, EventArgs e)
         {
             var val = this.gridAsseList.SelectedRows[0].Cells[0].Value.ToString();
@@ -135,6 +167,11 @@ namespace AssetTrackingSystem
             }
         }
 
+        /// <summary>
+        /// Opens Employee form and closes current one
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnEmployees_Click(object sender, EventArgs e)
         {
 
@@ -143,6 +180,11 @@ namespace AssetTrackingSystem
             this.Close();
         }
 
+        /// <summary>
+        /// Opems software form and closes current one
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btbSoftware_Click(object sender, EventArgs e)
         {
 
@@ -151,6 +193,9 @@ namespace AssetTrackingSystem
             this.Close();
         }
 
+        /// <summary>
+        /// Displays user info on labels
+        /// </summary>
         public void ReadUserInfo()
         {
             lbUserName.Text = Login.CurrentEmployee.firstName;
@@ -159,6 +204,11 @@ namespace AssetTrackingSystem
             lbUserDepartment.Text = Login.CurrentEmployee.departmentInfo.Name;
         }
 
+        /// <summary>
+        /// Opens Login form and closes current one.
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btmLogout_Click(object sender, EventArgs e)
         { 
             LoginForm form = new LoginForm();

@@ -61,6 +61,11 @@ namespace AssetTrackingSystem.Forms
 
             employeeid = employee.Employeeid;
         }
+        /// <summary>
+        /// Saves entered employee's details
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnSaveEmployee_Click(object sender, EventArgs e)
         {
 
@@ -107,6 +112,11 @@ namespace AssetTrackingSystem.Forms
 
         }
 
+        /// <summary>
+        /// Closes this form
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The Event</param>
         private void btnCansel_Click(object sender, EventArgs e)
         {
             this.Close();

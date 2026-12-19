@@ -1,4 +1,13 @@
-﻿using AssetTrackingSystem.Models;
+﻿/*
+ * Project: Asset Tracking System
+ * 
+ * This is the AddEmployeeForm class, which provides a from for adding new software to the system.
+ *
+ * Author: Aleksandrs Doroscenko.
+ * Student number: 2512576
+ * Created: 02/11/2026
+ */
+using AssetTrackingSystem.Models;
 using AssetTrackingSystem.Services;
 using System;
 using System.Collections.Generic;
@@ -44,6 +53,8 @@ namespace AssetTrackingSystem.Forms
 
         /// <summary>
         /// Loads the selected software information to the form fields
+        /// 
+        /// Reference: https://stackoverflow.com/questions/6817266/how-to-get-the-current-date-without-the-time
         /// </summary>
         /// <param name="software">The software asset object information to be displayed and update</param>
         public void updateSoftware(Software software)
@@ -51,12 +62,19 @@ namespace AssetTrackingSystem.Forms
             this.Text = "Edit Software Details";
             this.tbSoftwareName.Text = software.softwareName;
             this.tbVersion.Text = software.softwareVersion;
-            this.tbPurchase.Text = software.date;
+            this.tbPurchase.Text = DateTime.Now.ToString("yyyy-MM-dd");
+            tbPurchase.Enabled = false;
             this.cmbSoftware.SelectedValue = software.AssetInfo.id;
+
 
             softwareId = software.softwareID;
         }
 
+        /// <summary>
+        /// Saves the entered software details
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The Event</param>
         private void btnSaveAsset_Click(object sender, EventArgs e)
         {
 
@@ -117,6 +135,11 @@ namespace AssetTrackingSystem.Forms
             this.DialogResult = DialogResult.OK;
         }
 
+        /// <summary>
+        /// Opens the add Asset form
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnCreateHardware_Click(object sender, EventArgs e)
         {
             AddAssetForm form = new AddAssetForm();
@@ -124,6 +147,11 @@ namespace AssetTrackingSystem.Forms
             displayComboBox();
         }
 
+        /// <summary>
+        /// Retrieves the OS info using SystemInforeader class.
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnAutoDetect_Click(object sender, EventArgs e)
         {
             string fullOSname = SystemInfoReader.GetSoftwareName("Caption");
@@ -135,6 +163,11 @@ namespace AssetTrackingSystem.Forms
             tbVersion.Enabled = false;
         }
 
+        /// <summary>
+        /// Closes this form
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btnCansel_Click(object sender, EventArgs e)
         {
             this.Close();

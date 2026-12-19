@@ -1,3 +1,12 @@
+/*
+ * Project: Asset Tracking System
+ * 
+ * Software Form,that provide an interface for users to interact with the system
+ *
+ * Author: Aleksandrs Doroscenko.
+ * Student number: 2512576
+ * Created: 18/11/2026
+ */
 using AssetTrackingSystem.Forms;
 using AssetTrackingSystem.Models;
 using AssetTrackingSystem.Services;
@@ -17,7 +26,7 @@ namespace AssetTrackingSystem
         }
 
         /// <summary>
-        /// Loads software all software records
+        /// This method creates data table and retrieves all software records from database
         /// </summary>
         private void ReadSoftware()
         {
@@ -49,7 +58,7 @@ namespace AssetTrackingSystem
         }
 
         /// <summary>
-        /// Open the Add software form
+        /// Opens the Add software form
         /// </summary>
         /// <param name="sender">The object that triggered the event</param>
         /// <param name="e">The event</param>

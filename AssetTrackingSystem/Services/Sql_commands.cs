@@ -52,7 +52,7 @@ namespace AssetTrackingSystem.Services
 
         public static string addSoftware = "INSERT INTO asset_software (softwareName, softwareVersion, Date, asset_id) VALUES (@softwareName, @softwareVersion, @Date, @asset_id ); ";
 
-        public static string updateSoftware = "UPDATE asset_software SET softwareName=@softwareName, softwareVersion=@softwareVersion, Date=@Date, asset_id=@asset_id WHERE software_id=@softwareID";
+        public static string updateSoftware = "UPDATE asset_software SET softwareName=@softwareName, softwareVersion=@softwareVersion, Date=@date, asset_id=@AssetInfo WHERE software_id=@softwareID";
 
         public static string deleteSoftware = "DELETE FROM asset_software WHERE software_id=@software_id;";
 

@@ -12,6 +12,7 @@
  *
  */
 
+using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -82,7 +83,7 @@ namespace AssetTrackingSystem.Services
         /// <param name="requestedInfo">Name of requested computer information to retrieve</param>
         /// Reference: https://gist.github.com/sharat/3904874
         /// <returns>requested info</returns>
-        public string GetSoftwareInfo(string requestedInfo)
+        public static string GetSoftwareName(string requestedInfo)
         {
             // Empty string to store requested information
             string softwareInfo = "";
@@ -97,6 +98,23 @@ namespace AssetTrackingSystem.Services
                 // Gets and convert to string requested information
                 softwareInfo = item[requestedInfo].ToString();
             }
+            return softwareInfo;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="requestedInfo"></param>
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.console?view=net-11.0
+        /// <returns></returns>
+        public static string GetSoftwareVersion(string requestedInfo)
+        {
+            // Empty string to store requested information
+            string softwareInfo = "";
+            RegistryKey reg = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion");
+            softwareInfo = reg.GetValue(requestedInfo).ToString();
+
+
             return softwareInfo;
         }
     }

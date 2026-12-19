@@ -1,4 +1,13 @@
-﻿using AssetTrackingSystem.Models;
+﻿/*
+ * Project: Asset Tracking System
+ * 
+ * User Form,that provide an interface for users to interact with the system
+ *
+ * Author: Aleksandrs Doroscenko.
+ * Student number: 2512576
+ * Created: 14/12/2026
+ */
+using AssetTrackingSystem.Models;
 using AssetTrackingSystem.Services;
 using System;
 using System.Collections.Generic;
@@ -22,6 +31,9 @@ namespace AssetTrackingSystem.Forms
             ReadAsset();
         }
 
+        /// <summary>
+        /// This method creates data table and retrieves all user records from database
+        /// </summary>
         private void ReadAsset()
         {
             DataTable dataTable = new DataTable();
@@ -53,6 +65,9 @@ namespace AssetTrackingSystem.Forms
             this.gridAsseList.DataSource = dataTable;
         }
 
+        /// <summary>
+        /// Displays user info on labels
+        /// </summary>
         public void ReadUserInfo()
         {
             lbUserName.Text = Login.CurrentEmployee.firstName;
@@ -61,6 +76,11 @@ namespace AssetTrackingSystem.Forms
             lbUserDepartment.Text = Login.CurrentEmployee.departmentInfo.Name;
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sender">The object that triggered the event</param>
+        /// <param name="e">The event</param>
         private void btmLogout_Click(object sender, EventArgs e)
         {
             LoginForm form = new LoginForm();

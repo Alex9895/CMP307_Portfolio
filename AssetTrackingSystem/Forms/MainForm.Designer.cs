@@ -32,6 +32,7 @@
             btnDeleteAsset = new Button();
             gridAsseList = new DataGridView();
             panel1 = new Panel();
+            btmLogout = new Button();
             lblLogo = new Label();
             btbSoftware = new Button();
             btnEmployees = new Button();
@@ -48,7 +49,6 @@
             lbEmail = new Label();
             lbLastName = new Label();
             lbName = new Label();
-            btmLogout = new Button();
             ((System.ComponentModel.ISupportInitialize)gridAsseList).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -96,7 +96,7 @@
             gridAsseList.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             gridAsseList.BackgroundColor = SystemColors.ButtonHighlight;
             gridAsseList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            gridAsseList.Location = new Point(118, 140);
+            gridAsseList.Location = new Point(124, 140);
             gridAsseList.MultiSelect = false;
             gridAsseList.Name = "gridAsseList";
             gridAsseList.RowHeadersVisible = false;
@@ -115,8 +115,20 @@
             panel1.Controls.Add(lblLogo);
             panel1.Location = new Point(5, 1);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1253, 67);
+            panel1.Size = new Size(1265, 67);
             panel1.TabIndex = 4;
+            // 
+            // btmLogout
+            // 
+            btmLogout.BackColor = Color.FromArgb(192, 255, 192);
+            btmLogout.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btmLogout.Location = new Point(1152, 4);
+            btmLogout.Name = "btmLogout";
+            btmLogout.Size = new Size(94, 47);
+            btmLogout.TabIndex = 3;
+            btmLogout.Text = "Logout";
+            btmLogout.UseVisualStyleBackColor = false;
+            btmLogout.Click += btmLogout_Click;
             // 
             // lblLogo
             // 
@@ -125,7 +137,7 @@
             lblLogo.ForeColor = Color.FromArgb(255, 192, 128);
             lblLogo.Location = new Point(359, 4);
             lblLogo.Name = "lblLogo";
-            lblLogo.Size = new Size(469, 56);
+            lblLogo.Size = new Size(481, 56);
             lblLogo.TabIndex = 0;
             lblLogo.Text = "ScotishGlen";
             lblLogo.TextAlign = ContentAlignment.MiddleCenter;
@@ -229,7 +241,7 @@
             panel4.ForeColor = Color.FromArgb(255, 192, 128);
             panel4.Location = new Point(1051, 74);
             panel4.Name = "panel4";
-            panel4.Size = new Size(207, 414);
+            panel4.Size = new Size(219, 414);
             panel4.TabIndex = 7;
             // 
             // lbUserDepartment
@@ -312,24 +324,12 @@
             lbName.TabIndex = 6;
             lbName.Text = "Name";
             // 
-            // btmLogout
-            // 
-            btmLogout.BackColor = Color.FromArgb(192, 255, 192);
-            btmLogout.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btmLogout.Location = new Point(1152, 4);
-            btmLogout.Name = "btmLogout";
-            btmLogout.Size = new Size(94, 47);
-            btmLogout.TabIndex = 3;
-            btmLogout.Text = "Logout";
-            btmLogout.UseVisualStyleBackColor = false;
-            btmLogout.Click += btmLogout_Click;
-            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 192, 128);
-            ClientSize = new Size(1262, 491);
+            ClientSize = new Size(1274, 491);
             Controls.Add(panel4);
             Controls.Add(panel3);
             Controls.Add(panel2);
