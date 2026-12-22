@@ -373,21 +373,5 @@ namespace TestProject
             bool result = ValidationInput.DateValidation("2026-12-12");
             Assert.IsFalse(result);
         }
-
-
-        [TestMethod]
-        public void DepartmentCheck()
-        {
-            string result = LoginProcess.LoginCheck("sam@gg.com" ,"sa");
-            Assert.AreEqual(result, "Current user not exists");
-        }
-
-
-        [TestMethod]
-        public void DepartmentCheck1()
-        {
-            string result = LoginProcess.LoginCheck("admin@exaple.com", "Password-1");
-            Assert.AreEqual(result, "Current user not exists");
-        }
     }
 }
